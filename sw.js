@@ -1,12 +1,12 @@
-const CACHE = 'nyam-study-v2.1.1';
+const CACHE = 'nyam-study-v2.2';
 const FILES = [
   './',
   './index.html',
-  './manifest.webmanifest?v=2.1.1',
-  './icon.svg?v=2.1.1',
-  './icon-192.png?v=2.1.1',
-  './icon-512.png?v=2.1.1',
-  './apple-touch-icon.png?v=2.1.1'
+  './manifest.webmanifest?v=2.2',
+  './icon.svg?v=2.2',
+  './icon-192.png?v=2.2',
+  './icon-512.png?v=2.2',
+  './apple-touch-icon.png?v=2.2'
 ];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())

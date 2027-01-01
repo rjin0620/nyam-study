@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="냠냠 공부친구">
-<link rel="manifest" href="manifest.webmanifest?v=2.1.1">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.1">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.1.1">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2.1.1">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=2.1.1">
+<link rel="manifest" href="manifest.webmanifest?v=2.2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2.2">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2.2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <title>냠냠 공부친구</title>
 <style>
@@ -58,34 +58,36 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 svg{display:block}
 .asvg{display:block;overflow:visible}
-.app{max-width:520px;min-height:100dvh;margin:auto;background:var(--bg);padding:env(safe-area-inset-top) 16px calc(118px + env(safe-area-inset-bottom));transition:background .25s ease}
+.app{max-width:520px;min-height:100dvh;margin:auto;background:var(--bg);padding:env(safe-area-inset-top) 11px calc(78px + env(safe-area-inset-bottom));transition:background .25s ease}
 
 /* ---------- header ---------- */
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 2px 12px}
-.brandwrap{display:flex;align-items:center;gap:10px;min-width:0}
-.mascot{width:46px;height:46px;border-radius:50%;background:var(--halo);display:grid;place-items:center;flex:none;overflow:hidden;border:0;padding:0;position:relative}
-.mascot .asvg{width:42px;height:42px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 5px}
+.brandwrap{display:flex;align-items:center;gap:7px;min-width:0}
+.mascot{width:33px;height:33px;border-radius:50%;background:var(--halo);display:grid;place-items:center;flex:none;overflow:hidden;border:0;padding:0;position:relative}
+.mascot .asvg{width:30px;height:30px}
 .mascot .avatarimg{width:100%;height:100%;object-fit:cover;display:block}
 .mascot.photo{box-shadow:inset 0 0 0 2px var(--paper)}
 .mascot:active{transform:scale(.96)}
 .brandtext{min-width:0}
-.brand{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.15;white-space:nowrap}
-.brandsub{margin-top:4px;display:flex;align-items:center;min-height:20px}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.035em;line-height:1.15;white-space:nowrap}
+.brandsub{margin-top:0;display:flex;align-items:center;min-height:13px}
 .nickpill{display:inline-flex;align-items:center;gap:4px;background:var(--pinkbg);color:var(--pinktx);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:-.01em;border:0;line-height:1.3}
-.tagline{font-size:10px;color:var(--muted);letter-spacing:1.4px;font-weight:600}
-.gear{border:1px solid var(--line);background:var(--paper);border-radius:15px;width:43px;height:43px;display:grid;place-items:center;box-shadow:0 2px 8px #59472a0a;flex:none;padding:0}
+.tagline{font-size:8.5px;color:var(--muted);letter-spacing:1px;font-weight:600}
+.gear{border:1px solid var(--line);background:var(--paper);border-radius:12px;width:32px;height:32px;display:grid;place-items:center;box-shadow:0 2px 8px #59472a0a;flex:none;padding:0}
+.gear svg{width:16px;height:16px}
 .gear:active{background:var(--soft)}
 
 /* ---------- progress card ---------- */
-.pcard{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:16px 17px 15px;margin:4px 0 15px;box-shadow:0 3px 14px #59472a09;position:relative}
-.pc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
-.pc-label{font-size:11.5px;font-weight:700;color:var(--accent-deep);letter-spacing:.03em}
-.pc-star{font-size:11.5px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:600;border:0;background:none;padding:5px 2px;border-radius:10px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px 11px 5px;margin:0 0 6px;box-shadow:0 2px 9px #59472a09;position:relative}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:0}
+.pc-label{font-size:9.5px;font-weight:700;color:var(--accent-deep);letter-spacing:.03em}
+.pc-star{font-size:9.5px;color:var(--muted);display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-weight:600;border:0;background:none;padding:1px 1px;border-radius:10px}
+.pc-star svg{width:10px;height:10px}
 .pc-star:active{background:var(--soft)}
 .pc-star b{color:var(--accent-deep);font-weight:800;font-variant-numeric:tabular-nums}
-.pc-main{font-size:20.5px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.pc-main{font-size:14.5px;font-weight:800;letter-spacing:-.035em;line-height:1.2}
 .pc-main b{color:var(--accent-deep);font-weight:800;font-variant-numeric:tabular-nums}
-.pc-bar{height:10px;border-radius:99px;background:var(--track);margin:11px 0 12px;overflow:hidden}
+.pc-bar{height:5px;border-radius:99px;background:var(--track);margin:3px 0 3px;overflow:hidden}
 .pc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent));transition:width .5s cubic-bezier(.3,1.4,.5,1)}
 .pcard.done .pc-bar i{background:linear-gradient(90deg,#b4d4b4,#7ea383)}
 .pcard.done .pc-bar{background:#e9f1e7}
@@ -93,46 +95,48 @@ svg{display:block}
 .pc-done svg{width:18px;height:18px}
 
 /* weekly stamp strip (home) */
-.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:2px 0 12px}
-.wday{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-.wlabel{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1}
+.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:0 0 2px}
+.wday{display:flex;flex-direction:column;align-items:center;gap:1.5px;min-width:0}
+.wlabel{font-size:8.5px;font-weight:600;color:var(--muted);line-height:1}
 .wday.today .wlabel{color:var(--accent-deep);font-weight:800}
-.wstamp{width:100%;max-width:36px;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:#d2c6b4}
-.wstamp svg{width:17px;height:17px}
+.wstamp{width:100%;max-width:18px;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:#d2c6b4}
+.wstamp svg{width:10.5px;height:10.5px}
 .wday.today .wstamp{box-shadow:0 0 0 2px var(--accent)}
 .wday.stamped .wstamp{background:var(--pinkbg);color:var(--pinktx)}
 .wday.clear .wstamp{background:var(--butter);color:#d49b3e}
 .wday.future .wstamp{opacity:.55}
 .wday.future .wlabel{opacity:.55}
-.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:11px}
-.streakpill{display:inline-flex;align-items:center;gap:5px;background:var(--accent-soft);color:var(--accent-deep);font-size:12px;font-weight:800;letter-spacing:-.02em;border-radius:999px;padding:5px 11px 5px 8px}
-.streakpill svg{width:14px;height:14px}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:3px}
+.streakpill{display:inline-flex;align-items:center;gap:3px;background:var(--accent-soft);color:var(--accent-deep);font-size:9.5px;font-weight:800;letter-spacing:-.02em;border-radius:999px;padding:1.5px 7px 1.5px 5px}
+.streakpill svg{width:10px;height:10px}
 .streakpill.zero{background:var(--soft);color:var(--muted)}
-.pc-next{font-size:11px;color:var(--muted);font-weight:500}
+.pc-next{font-size:9.5px;color:var(--muted);font-weight:500}
 
 /* ---------- animal grid ---------- */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.acard{background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:10px 10px 11px;display:flex;flex-direction:column;box-shadow:0 3px 14px #59472a09;position:relative}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.acard{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:3px 4px 3px;display:flex;flex-direction:column;box-shadow:0 3px 14px #59472a09;position:relative}
 .acard.fed{background:linear-gradient(180deg,var(--paper),var(--soft))}
-.acardmain{border:0;background:none;padding:2px 2px 4px;display:flex;flex-direction:column;align-items:center;width:100%;text-align:center;position:relative;border-radius:16px}
+.acardmain{border:0;background:none;padding:0 1px 0;display:flex;flex-direction:column;align-items:center;width:100%;text-align:center;position:relative;border-radius:16px}
 .acardmain:active{background:var(--soft)}
-.lvchip{position:absolute;top:0;left:0;font-size:10.5px;font-weight:800;color:var(--chipTx);background:var(--chip);border-radius:999px;padding:3px 8px;letter-spacing:-.01em;line-height:1.2;z-index:2}
-.animalwrap{position:relative;width:100%;display:flex;justify-content:center;margin-top:12px}
+.lvchip{position:absolute;top:3px;left:3px;font-size:8px;font-weight:800;color:var(--chipTx);background:var(--chip);border-radius:999px;padding:1.5px 5px;letter-spacing:-.01em;line-height:1.2;z-index:2}
+.animalwrap{position:relative;width:100%;display:flex;justify-content:center;margin-top:4px}
 .animal{display:inline-block;line-height:0;transform-origin:50% 92%}
 .animal .asvg{transition:none}
+.acard .animal .asvg{width:48px;height:48px}
 .fx{position:absolute;inset:-8px -6px;pointer-events:none;overflow:visible}
-.speech{font-size:10.5px;font-weight:700;letter-spacing:-.02em;padding:3px 9px;border-radius:999px;margin:5px 0 7px;line-height:1.4;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.speech{font-size:9px;font-weight:700;letter-spacing:-.02em;padding:1px 5px;border-radius:999px;margin:1px 0 1px;line-height:1.25;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .speech.hungry{background:#fceee7;color:#c06e55}
 .speech.happy{background:#e9f3e8;color:#557f60}
 .speech.starving{background:#efe9f2;color:#7d6684}
-.subj{font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lvline{font-size:10.5px;color:var(--muted);margin-top:2px;font-weight:500;display:block}
-.xpbar{width:84%;height:4.5px;border-radius:99px;background:var(--track);margin:8px 0 3px;overflow:hidden}
+.subj{font-size:12.5px;font-weight:800;letter-spacing:-.025em;line-height:1.2;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lvline{font-size:9px;color:var(--muted);margin-top:0;font-weight:500;display:block;line-height:1.2}
+.xpbar{width:74%;height:3px;border-radius:99px;background:var(--track);margin:3px 0 1px;overflow:hidden}
 .xpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent))}
-.feedbtn{width:100%;border:0;border-radius:15px;padding:12px 4px;font-weight:800;font-size:12.8px;letter-spacing:-.035em;color:var(--ink);background:linear-gradient(180deg,var(--bt-hi),var(--bt-lo));box-shadow:0 4px 10px #b99d7833,inset 0 1px 0 #ffffff55;line-height:1.2;white-space:nowrap}
+.feedbtn{width:100%;border:0;border-radius:10px;padding:7px 2px;font-weight:800;font-size:11px;letter-spacing:-.03em;min-height:30px;color:var(--ink);background:linear-gradient(180deg,var(--bt-hi),var(--bt-lo));box-shadow:0 4px 10px #b99d7833,inset 0 1px 0 #ffffff55;line-height:1.2;white-space:nowrap}
 .feedbtn:active{transform:scale(.97)}
-.feedbtn.again{background:var(--soft);color:var(--accent-deep);box-shadow:none;font-weight:800}
-.feedbtn.big{padding:15px 10px;font-size:15.5px;border-radius:18px;letter-spacing:-.03em;margin-top:2px}
+/* v2.2: 하루 한 번 밥을 준 동물의 행복한 잠금 버튼 */
+.feedbtn.locked{background:linear-gradient(180deg,#f7fbf5,#e5f0e4);color:var(--doneTx);box-shadow:inset 0 0 0 1.5px #cde3ce;font-weight:800;pointer-events:none;cursor:default}
+.feedbtn.locked:active{transform:none}
 .emptystate{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:22px 20px 24px;text-align:center;box-shadow:0 3px 14px #59472a09}
 .emptystate p{font-size:14px;font-weight:700;color:var(--muted);margin:10px 0 14px}
 /* v2.1: 0마리 빈 화면 (홈 · 주간 기록) */
@@ -430,7 +434,12 @@ svg{display:block}
 
 <script>
 /* =========================================================
-   냠냠 공부친구 v2.1.1 (v2.1 버그 수정)
+   냠냠 공부친구 v2.2 (B안 3열 레이아웃 · 하루 1번 고정 · 상세 창 밥주기 제거)
+   - v2.2: 슬림 상단 + 아기자기 3열 격자 (375×667 한 화면에 쏙)
+   - v2.2: 동물마다 하루 1번만 밥을 줄 수 있어요 (준 동물은 '충분해요!' 잠금 버튼,
+     KST 자정이 지나면 다시 열림. feedAnimal() 안에도 중복 방지 가드)
+   - v2.2: 동물 상세 창에서 밥주기 버튼을 뺐어요 (쓰다듬기·레벨·간식·소품·되돌리기 전용)
+   - v2.2: 캐시 버스팅 ?v=2.2, 서비스워커 캐시 nyam-study-v2.2
    - v2.1.1: 올클리어 축하 카드의 왕관(crownG)이 SVG 밖에 있어 보이지 않던 문제 수정
    - v2.1: 처음 설치(빈 저장소)여도 기본 동물 4마리를 자동으로 만들지 않아요.
      동물이 0마리면 홈·주간 기록에 '아직 등록된 동물이 없어요' 빈 화면을 보여 주고,
@@ -1278,6 +1287,10 @@ function cardHTML(a){
   const fedToday = todayFeedsOf(a.id) > 0;
   const mood = moodOf(a.id);
   const fi = levelInfo(feedsOf(a.id));
+  /* v2.2: 하루 1번 고정 — 오늘 이미 밥을 준 동물은 '충분해요!' 잠금 버튼 */
+  const btn = fedToday
+    ? `<button type="button" class="feedbtn locked" disabled aria-disabled="true">충분해요!</button>`
+    : `<button type="button" class="feedbtn" onclick="feedAnimal('${esc(a.id)}')">밥 주기</button>`;
   return `<article class="acard ${fedToday ? 'fed' : ''}" data-id="${esc(a.id)}" data-kind="${a.kind}">
     <button type="button" class="acardmain" onclick="openFeed('${esc(a.id)}')" aria-label="${esc(a.name)} 친구 보기">
       <span class="lvchip">Lv.${fi.lv}</span>
@@ -1290,7 +1303,7 @@ function cardHTML(a){
       <span class="lvline">Lv.${fi.lv} ${fi.title}</span>
       <span class="xpbar"><i style="width:${fi.pct}%"></i></span>
     </button>
-    <button type="button" class="feedbtn ${fedToday ? 'again' : ''}" onclick="feedAnimal('${esc(a.id)}')">${fedToday ? '또 줄래요? (1회 완료)' : '완료! 먹이 주기'}</button>
+    ${btn}
   </article>`;
 }
 function homeHTML(){
@@ -1474,6 +1487,8 @@ function burstFx(fx, n){
 function feedAnimal(id){
   const a = animals.find(x => x.id === id);
   if(!a) return;
+  /* v2.2: 하루 1번 고정 — 이미 오늘 밥을 준 동물은 연타·예외 경로로도 또 주지 않아요 */
+  if(todayFeedsOf(a.id) > 0) return;
   const moodBefore = moodOf(a.id);
   const res = addFeed(a);
   const recovery = moodBefore === 'starving' ? '냐미! 볼살 살아났어요! 💖' : (moodBefore === 'hungry' ? '고마워! 최고야! 💕' : '');
@@ -1560,7 +1575,6 @@ function accessoryChipHTML(acc, unlocked, current){
 function renderFeedSheet(moodOverride, bubbleOverride){
   const a = animals.find(x => x.id === state.sheetId);
   if(!a){ hideModal(); return; }
-  const fed = todayFeedsOf(a.id) > 0;
   const fi = levelInfo(feedsOf(a.id));
   const mood = moodOverride || moodOf(a.id);
   const bubble = bubbleOverride || (mood === 'hungry' ? '배고파요… 오늘 공부하고 밥 주세요!' : mood === 'starving' ? MOOD_TEXT.starving : (mood === 'eat' ? '냠냠! 맛있어~' : MOOD_TEXT.happy));
@@ -1586,7 +1600,6 @@ function renderFeedSheet(moodOverride, bubbleOverride){
       <div class="axhead"><b>${heartSvg(13)} 꾸미기 소품</b><span>연속 ${st.best}일 · ${unlocked.length}개 열림</span></div>
       <div class="axgrid">${ACCESSORIES.map(x => accessoryChipHTML(x, unlocked, a.accessory || 'none')).join('')}</div>
     </div>
-    <button type="button" class="feedbtn big ${fed ? 'again' : ''}" id="feedBigBtn" onclick="feedFromSheet()">${fed ? '또 줄래요? (1회 완료)' : '완료! 먹이 주기'}</button>
     ${canUndo ? `<button type="button" class="undo" onclick="undoToday()">오늘 마지막 기록 되돌리기</button>` : `<div class="undospace"></div>`}
   </div>`;
   bindModalBg();
@@ -1647,40 +1660,6 @@ function pickAccessory(accId){
   renderFeedSheet();
   toast(accId === 'none' ? `${a.name} 친구가 소품을 벗었어요.` : `${a.name} 친구가 ${info.obj} 했어요!`);
 }
-function feedFromSheet(){
-  const a = animals.find(x => x.id === state.sheetId);
-  if(!a) return;
-  const moodBefore = moodOf(a.id);
-  const res = addFeed(a);
-  const recovery = moodBefore === 'starving' ? '냐미! 볼살 살아났어요! 💖' : (moodBefore === 'hungry' ? '고마워! 최고야! 💕' : '');
-  render();
-  const stage = document.getElementById('stageAnimal');
-  const fx = document.getElementById('fxLayer');
-  const bubble = document.querySelector('#modal .bubble');
-  if(bubble){ bubble.className = 'bubble eat'; bubble.textContent = '냠냠! 맛있어~'; }
-  if(stage){
-    stage.innerHTML = animalSvg(a.kind, 'eat', 176, a.accessory);
-    stage.classList.add('eating');
-    setTimeout(() => {
-      const stEl = document.getElementById('stageAnimal');
-      if(!stEl) return;
-      stEl.classList.remove('eating');
-      stEl.innerHTML = animalSvg(a.kind, 'happy', 176, a.accessory);
-      stEl.classList.add(moodBefore === 'happy' ? 'bouncein' : 'recovered');
-      const b2 = document.querySelector('#modal .bubble');
-      if(b2){ b2.className = 'bubble happy'; b2.textContent = recovery || MOOD_TEXT.happy; }
-    }, 640);
-  }
-  if(fx){
-    const food = document.createElement('span'); food.className = 'foodfly'; food.innerHTML = foodSvg(a.kind, 34, res.lv);
-    fx.appendChild(food); setTimeout(() => food.remove(), 700);
-    setTimeout(() => burstFx(fx, 11), 180);
-    const pop = document.createElement('span'); pop.className = 'xppop'; pop.textContent = '+10 XP'; fx.appendChild(pop); setTimeout(() => pop.remove(), 1200);
-  }
-  setTimeout(() => { if(state.sheetId === a.id) renderFeedSheet('happy', recovery || null); }, 1420);
-  celebrateLater(res, a, 1000);
-}
-
 /* =========================================================
    13) 축하 오버레이 (레벨업 · 올클리어)
    ========================================================= */
