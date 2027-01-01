@@ -436,7 +436,7 @@ svg{display:block}
 /* =========================================================
    냠냠 공부친구 v2.2 (B안 3열 레이아웃 · 하루 1번 고정 · 상세 창 밥주기 제거)
    - v2.2: 슬림 상단 + 아기자기 3열 격자 (375×667 한 화면에 쏙)
-   - v2.2: 동물마다 하루 1번만 밥을 줄 수 있어요 (준 동물은 '충분해요!' 잠금 버튼,
+   - v2.2: 동물마다 하루 1번만 밥을 줄 수 있어요 (준 동물은 '배불러요!' 잠금 버튼,
      KST 자정이 지나면 다시 열림. feedAnimal() 안에도 중복 방지 가드)
    - v2.2: 동물 상세 창에서 밥주기 버튼을 뺐어요 (쓰다듬기·레벨·간식·소품·되돌리기 전용)
    - v2.2: 캐시 버스팅 ?v=2.2, 서비스워커 캐시 nyam-study-v2.2
@@ -558,11 +558,11 @@ function starCount(){ return logs.length + 2 * (settings.allDays || []).length; 
 
 /* ---------- 5-1) 지금 기분: 마지막으로 먹은 시각(lastFedAt) 기준 ---------- */
 const MOOD_TEXT = {
-  happy: '배불러요! 최고야!',
+  happy: '고마워! 최고야!',
   hungry: '배고파요…',
   starving: '꼬르륵… 하루가 넘었어요! 🥺'
 };
-const MOOD_CARD_TEXT = { happy:'배불러요! 최고야!', hungry:'배고파요…', starving:'꼬르륵… 하루 넘었어요!' };
+const MOOD_CARD_TEXT = { happy:'고마워! 최고야!', hungry:'배고파요…', starving:'꼬르륵… 하루 넘었어요!' };
 function lastFedAt(id){ let t = 0; for(const l of logs) if(l.animalId === id && l.ts > t) t = l.ts; return t; }
 function moodOf(id){
   const t = lastFedAt(id);
@@ -1287,9 +1287,9 @@ function cardHTML(a){
   const fedToday = todayFeedsOf(a.id) > 0;
   const mood = moodOf(a.id);
   const fi = levelInfo(feedsOf(a.id));
-  /* v2.2: 하루 1번 고정 — 오늘 이미 밥을 준 동물은 '충분해요!' 잠금 버튼 */
+  /* v2.2: 하루 1번 고정 — 오늘 이미 밥을 준 동물은 '배불러요!' 잠금 버튼 */
   const btn = fedToday
-    ? `<button type="button" class="feedbtn locked" disabled aria-disabled="true">충분해요!</button>`
+    ? `<button type="button" class="feedbtn locked" disabled aria-disabled="true">배불러요!</button>`
     : `<button type="button" class="feedbtn" onclick="feedAnimal('${esc(a.id)}')">밥 주기</button>`;
   return `<article class="acard ${fedToday ? 'fed' : ''}" data-id="${esc(a.id)}" data-kind="${a.kind}">
     <button type="button" class="acardmain" onclick="openFeed('${esc(a.id)}')" aria-label="${esc(a.name)} 친구 보기">
