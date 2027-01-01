@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="냠냠 공부친구">
-<link rel="manifest" href="manifest.webmanifest?v=2.3">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.3">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.3">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2.3">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=2.3">
+<link rel="manifest" href="manifest.webmanifest?v=2.3.1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.3.1">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.3.1">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2.3.1">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2.3.1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <title>냠냠 공부친구</title>
 <style>
@@ -451,6 +451,12 @@ svg{display:block}
 
 <script>
 /* =========================================================
+   냠냠 공부친구 v2.3.1 (주간 기록 간식 이름 버그 수정)
+   - v2.3.1: 담당 동물 친구를 다른 동물로 바꾸면, 주간 기록의 예전 기록도 새 동물 얼굴·간식 아이콘과
+     똑같이 새 동물의 간식 이름으로 보여요 (예: 강아지 → 수달이면 '🐚 조개 먹었어요').
+     · 기록에 저장된 예전 간식 이름 대신 지금 그 동물의 간식 이름을 먼저 써요.
+     · 동물을 지운 뒤 남은 기록은 그때 그 동물의 간식 이름 그대로 보여요.
+   - v2.3.1: 캐시 버스팅 ?v=2.3.1, 서비스워커 캐시 nyam-study-v2.3.1
    냠냠 공부친구 v2.3 (동물 친구 3종 추가 · 총 11종)
    - v2.3: 다람쥐(도토리) · 수달(조개) · 카피바라(통귤) 3종 추가 → 총 11종
      · 카피바라: 머리 위 통귤이 기본 장식, 리본·미니 꽃화관·왕관을 쓰면 통귤은 자동 숨김 (A안)
@@ -1624,7 +1630,9 @@ function weekDayCardHTML(ds){
     const kind = a ? a.kind : (ANIMALS[l.kind] ? l.kind : 'rabbit');
     const name = a ? a.name : (l.subject || ANIMALS[kind].name);
     const lv = l.lv || 1;
-    const tname = treatNameFromBase(kind, l.treat || (a ? a.treat : ANIMALS[kind].treat), lv);
+    /* v2.3.1: 동물 종류를 바꾸면 지난 기록도 얼굴·간식 아이콘처럼 지금 그 동물의 간식 이름으로 통일해요.
+       (기록에 저장된 예전 l.treat 보다 지금 동물 a.treat 를 먼저 씁니다. 동물이 지워졌을 때만 l.treat 사용) */
+    const tname = treatNameFromBase(kind, (a ? a.treat : l.treat) || ANIMALS[kind].treat, lv);
     return `<div class="frow" data-log-id="${esc(l.id)}">
       <span class="fmini">${animalSvg(kind, 'happy', 34, a ? a.accessory : 'none')}</span>
       <span class="ftext"><b>${esc(name)}</b><small>${foodSvg(kind, 15, lv)} ${esc(tname)} 먹었어요</small></span>
