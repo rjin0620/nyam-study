@@ -1,0 +1,2180 @@
+<!doctype html>
+<html lang="ko" data-theme="cream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="냠냠 공부친구">
+<link rel="manifest" href="manifest.webmanifest?v=2.1.1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.1">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.1.1">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2.1.1">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2.1.1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>냠냠 공부친구</title>
+<style>
+:root{
+  --bg:#fbf6ee;--paper:#fffefa;--ink:#43372c;--muted:#776a5c;--line:#eee5d8;
+  --accent:#e3a87b;--accent-deep:#a3653a;--accent2:#b99d78;--accent-soft:#f7dfc7;
+  --bt-hi:#eec09a;--bt-lo:#e3a87b;--soft:#f6ecdf;--track:#f1e8db;
+  --pinkbg:#fde6e6;--pinktx:#c26e7c;--butter:#fdf1d4;--lav:#ede7f8;--mintbg:#e4f3ea;--skybg:#e3f0fb;
+  --chip:#f6ecdf;--chipTx:#8a6c48;--donebg:#e9f2e8;--doneTx:#4f7c58;--daysel:#f2e6d8;
+  --tab-bg:#fffefaf5;--tabact:#7e644d;--tabico:#f1e5d6;--toastbg:#43372c;--toasttx:#fffefa;
+  --sw-on:#e3a87b;--halo:#f7ebdc;
+}
+:root[data-theme="strawberry"]{
+  --bg:#fef2f4;--paper:#fffcfd;--ink:#3e3338;--muted:#7f6a71;--line:#f7e2e7;
+  --accent:#ee96a8;--accent-deep:#ad5269;--accent2:#c78392;--accent-soft:#fbd3da;
+  --bt-hi:#f5b1be;--bt-lo:#ee96a8;--soft:#fce8ec;--track:#f7e3e7;
+  --pinkbg:#fde0e6;--pinktx:#bf5f75;--butter:#fdf0d9;--lav:#f3ebfa;--mintbg:#e8f4ec;--skybg:#e8f1fb;
+  --chip:#fbe7eb;--chipTx:#a45a6c;--donebg:#e6f3e9;--doneTx:#4a7758;--daysel:#fadde3;
+  --tab-bg:#fffcfdf5;--tabact:#b26075;--tabico:#fbdfe5;--toastbg:#3e3338;--toasttx:#fffcfd;
+  --sw-on:#ee96a8;--halo:#fbe4e8;
+}
+:root[data-theme="lavender"]{
+  --bg:#f5f1fc;--paper:#fdfcff;--ink:#3e3338;--muted:#736b81;--line:#e8e0f5;
+  --accent:#a992dc;--accent-deep:#7660b5;--accent2:#9482c0;--accent-soft:#d9cdf3;
+  --bt-hi:#bcaae8;--bt-lo:#a992dc;--soft:#ece5f9;--track:#eae3f6;
+  --pinkbg:#fbe3ea;--pinktx:#b7657d;--butter:#fbf0d8;--lav:#ebe3fa;--mintbg:#e5f3ea;--skybg:#e6f0fb;
+  --chip:#ebe4f8;--chipTx:#7d6ba8;--donebg:#e4f2e9;--doneTx:#4e7c60;--daysel:#e3d9f6;
+  --tab-bg:#fdfcfff5;--tabact:#7460ab;--tabico:#e7def8;--toastbg:#3e3338;--toasttx:#fdfcff;
+  --sw-on:#a992dc;--halo:#ebe3f8;
+}
+:root[data-theme="mint"]{
+  --bg:#eff8f3;--paper:#fbfffd;--ink:#313b35;--muted:#5d7368;--line:#d9ece2;
+  --accent:#78b89b;--accent-deep:#3f7a60;--accent2:#6d9d86;--accent-soft:#c7e5d6;
+  --bt-hi:#8fc6ad;--bt-lo:#78b89b;--soft:#e2f2ea;--track:#dcefe5;
+  --pinkbg:#fbe3e7;--pinktx:#b96679;--butter:#fbf1d9;--lav:#ebe5f7;--mintbg:#e0f2e8;--skybg:#e4f1fa;
+  --chip:#e1f1e8;--chipTx:#4c7f69;--donebg:#dff1e6;--doneTx:#3f7a5c;--daysel:#d4ebdf;
+  --tab-bg:#fbfffdf5;--tabact:#4a7f69;--tabico:#d7ece1;--toastbg:#313b35;--toasttx:#fbfffd;
+  --sw-on:#78b89b;--halo:#dcefe5;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans CJK KR','Noto Sans KR',sans-serif;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .25s ease}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block}
+.asvg{display:block;overflow:visible}
+.app{max-width:520px;min-height:100dvh;margin:auto;background:var(--bg);padding:env(safe-area-inset-top) 16px calc(118px + env(safe-area-inset-bottom));transition:background .25s ease}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 2px 12px}
+.brandwrap{display:flex;align-items:center;gap:10px;min-width:0}
+.mascot{width:46px;height:46px;border-radius:50%;background:var(--halo);display:grid;place-items:center;flex:none;overflow:hidden;border:0;padding:0;position:relative}
+.mascot .asvg{width:42px;height:42px}
+.mascot .avatarimg{width:100%;height:100%;object-fit:cover;display:block}
+.mascot.photo{box-shadow:inset 0 0 0 2px var(--paper)}
+.mascot:active{transform:scale(.96)}
+.brandtext{min-width:0}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.15;white-space:nowrap}
+.brandsub{margin-top:4px;display:flex;align-items:center;min-height:20px}
+.nickpill{display:inline-flex;align-items:center;gap:4px;background:var(--pinkbg);color:var(--pinktx);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:-.01em;border:0;line-height:1.3}
+.tagline{font-size:10px;color:var(--muted);letter-spacing:1.4px;font-weight:600}
+.gear{border:1px solid var(--line);background:var(--paper);border-radius:15px;width:43px;height:43px;display:grid;place-items:center;box-shadow:0 2px 8px #59472a0a;flex:none;padding:0}
+.gear:active{background:var(--soft)}
+
+/* ---------- progress card ---------- */
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:16px 17px 15px;margin:4px 0 15px;box-shadow:0 3px 14px #59472a09;position:relative}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.pc-label{font-size:11.5px;font-weight:700;color:var(--accent-deep);letter-spacing:.03em}
+.pc-star{font-size:11.5px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:600;border:0;background:none;padding:5px 2px;border-radius:10px}
+.pc-star:active{background:var(--soft)}
+.pc-star b{color:var(--accent-deep);font-weight:800;font-variant-numeric:tabular-nums}
+.pc-main{font-size:20.5px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.pc-main b{color:var(--accent-deep);font-weight:800;font-variant-numeric:tabular-nums}
+.pc-bar{height:10px;border-radius:99px;background:var(--track);margin:11px 0 12px;overflow:hidden}
+.pc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent));transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.pcard.done .pc-bar i{background:linear-gradient(90deg,#b4d4b4,#7ea383)}
+.pcard.done .pc-bar{background:#e9f1e7}
+.pc-done{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:11px;background:var(--donebg);border-radius:14px;padding:9px 8px;color:var(--doneTx);font-weight:800;font-size:13.5px;letter-spacing:-.02em}
+.pc-done svg{width:18px;height:18px}
+
+/* weekly stamp strip (home) */
+.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:2px 0 12px}
+.wday{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.wlabel{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1}
+.wday.today .wlabel{color:var(--accent-deep);font-weight:800}
+.wstamp{width:100%;max-width:36px;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:#d2c6b4}
+.wstamp svg{width:17px;height:17px}
+.wday.today .wstamp{box-shadow:0 0 0 2px var(--accent)}
+.wday.stamped .wstamp{background:var(--pinkbg);color:var(--pinktx)}
+.wday.clear .wstamp{background:var(--butter);color:#d49b3e}
+.wday.future .wstamp{opacity:.55}
+.wday.future .wlabel{opacity:.55}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:11px}
+.streakpill{display:inline-flex;align-items:center;gap:5px;background:var(--accent-soft);color:var(--accent-deep);font-size:12px;font-weight:800;letter-spacing:-.02em;border-radius:999px;padding:5px 11px 5px 8px}
+.streakpill svg{width:14px;height:14px}
+.streakpill.zero{background:var(--soft);color:var(--muted)}
+.pc-next{font-size:11px;color:var(--muted);font-weight:500}
+
+/* ---------- animal grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.acard{background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:10px 10px 11px;display:flex;flex-direction:column;box-shadow:0 3px 14px #59472a09;position:relative}
+.acard.fed{background:linear-gradient(180deg,var(--paper),var(--soft))}
+.acardmain{border:0;background:none;padding:2px 2px 4px;display:flex;flex-direction:column;align-items:center;width:100%;text-align:center;position:relative;border-radius:16px}
+.acardmain:active{background:var(--soft)}
+.lvchip{position:absolute;top:0;left:0;font-size:10.5px;font-weight:800;color:var(--chipTx);background:var(--chip);border-radius:999px;padding:3px 8px;letter-spacing:-.01em;line-height:1.2;z-index:2}
+.animalwrap{position:relative;width:100%;display:flex;justify-content:center;margin-top:12px}
+.animal{display:inline-block;line-height:0;transform-origin:50% 92%}
+.animal .asvg{transition:none}
+.fx{position:absolute;inset:-8px -6px;pointer-events:none;overflow:visible}
+.speech{font-size:10.5px;font-weight:700;letter-spacing:-.02em;padding:3px 9px;border-radius:999px;margin:5px 0 7px;line-height:1.4;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.speech.hungry{background:#fceee7;color:#c06e55}
+.speech.happy{background:#e9f3e8;color:#557f60}
+.speech.starving{background:#efe9f2;color:#7d6684}
+.subj{font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lvline{font-size:10.5px;color:var(--muted);margin-top:2px;font-weight:500;display:block}
+.xpbar{width:84%;height:4.5px;border-radius:99px;background:var(--track);margin:8px 0 3px;overflow:hidden}
+.xpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent))}
+.feedbtn{width:100%;border:0;border-radius:15px;padding:12px 4px;font-weight:800;font-size:12.8px;letter-spacing:-.035em;color:var(--ink);background:linear-gradient(180deg,var(--bt-hi),var(--bt-lo));box-shadow:0 4px 10px #b99d7833,inset 0 1px 0 #ffffff55;line-height:1.2;white-space:nowrap}
+.feedbtn:active{transform:scale(.97)}
+.feedbtn.again{background:var(--soft);color:var(--accent-deep);box-shadow:none;font-weight:800}
+.feedbtn.big{padding:15px 10px;font-size:15.5px;border-radius:18px;letter-spacing:-.03em;margin-top:2px}
+.emptystate{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:22px 20px 24px;text-align:center;box-shadow:0 3px 14px #59472a09}
+.emptystate p{font-size:14px;font-weight:700;color:var(--muted);margin:10px 0 14px}
+/* v2.1: 0마리 빈 화면 (홈 · 주간 기록) */
+.emptystate.hero{margin-top:8px;padding:24px 20px 22px}
+.emptystate.hero .emptyart{display:flex;justify-content:center;margin:0 0 8px}
+.emptystate.hero .emptyhead{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.035em;line-height:1.3}
+.emptystate.hero .emptylead{font-size:13.5px;font-weight:600;color:var(--muted);margin-top:7px;line-height:1.5}
+.emptystate.hero .emptycta{margin-top:18px;padding:15px 12px;font-size:15px;border-radius:17px;letter-spacing:-.03em}
+.emptystate.hero .emptycta2{margin-top:16px;min-height:42px;padding:10px 16px;font-size:13px;border-radius:14px}
+.emptystate.hero .emptyhint{font-size:11.5px;font-weight:500;color:var(--muted);margin:11px 0 0;line-height:1.5}
+.emptystate.hero .emptylead small{display:block;font-size:12px;font-weight:500;margin-top:3px;opacity:.85}
+
+/* ---------- fx particles ---------- */
+.pt{position:absolute;font-size:16px;line-height:1;animation:floatup .95s ease-out forwards;pointer-events:none;will-change:transform,opacity}
+@keyframes floatup{0%{opacity:0;transform:translate(0,0) scale(.4)}18%{opacity:1;transform:translate(calc(var(--dx,0px)*.3),-10px) scale(1.12)}100%{opacity:0;transform:translate(var(--dx,0px),-68px) scale(.85)}}
+.petheart{position:absolute;line-height:1;animation:floatup 1s ease-out forwards;pointer-events:none;will-change:transform,opacity;z-index:4;font-weight:700}
+.xppop{position:absolute;left:50%;top:36%;transform:translate(-50%,0);font-weight:800;color:var(--accent-deep);font-size:15px;letter-spacing:-.02em;white-space:nowrap;animation:xppop 1.05s ease-out forwards;text-shadow:0 1px 0 #fff8ee;pointer-events:none}
+.xppop.card{top:30%;font-size:14px}
+@keyframes xppop{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.1)}70%{opacity:1;transform:translate(-50%,-26px) scale(1)}100%{opacity:0;transform:translate(-50%,-46px) scale(.95)}}
+.foodfly{position:absolute;left:50%;bottom:34px;animation:foodfly .58s cubic-bezier(.4,.1,.6,1) forwards;pointer-events:none}
+@keyframes foodfly{0%{transform:translate(-50%,34px) scale(.5);opacity:0}25%{opacity:1}100%{transform:translate(-50%,-84px) scale(1.2);opacity:0}}
+@keyframes chomp{0%{transform:scale(1)}22%{transform:scale(1.12,.89)}45%{transform:scale(.93,1.09)}68%{transform:scale(1.06,.96)}100%{transform:scale(1)}}
+.animal.eating .asvg{animation:chomp .62s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 92%}
+@keyframes recover{0%{transform:scale(.86,1.04)}30%{transform:scale(1.1,.93)}58%{transform:scale(.96,1.05)}80%{transform:scale(1.02,.99)}100%{transform:scale(1)}}
+.animal.recovered .asvg{animation:recover .72s cubic-bezier(.3,1.3,.5,1) both;transform-origin:50% 92%}
+@keyframes bouncein{0%{transform:translateY(0) scale(1)}25%{transform:translateY(-13px) scale(1.08,.92)}55%{transform:translateY(0) scale(.95,1.06)}78%{transform:translateY(-4px) scale(1.03,.98)}100%{transform:translateY(0) scale(1)}}
+.animal.bouncein .asvg{animation:bouncein .72s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% 92%}
+@keyframes squish{0%{transform:scale(1) }28%{transform:scale(1.12,.88)}58%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
+.animal.squishing .asvg{animation:squish .48s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 92%}
+
+/* ---------- tabs ---------- */
+.tabs{position:fixed;z-index:5;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(488px,calc(100% - 24px));background:var(--tab-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:repeat(2,1fr);padding:6px 8px 7px;box-shadow:0 8px 24px #59472a14}
+.tab{border:0;background:none;color:var(--muted);opacity:.72;padding:3px 0 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:-.01em}
+.tabicon{width:58px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .15s ease}
+.tabicon svg{width:22px;height:22px}
+.tab.active{color:var(--tabact);opacity:1}
+.tab.active .tabicon{background:var(--tabico)}
+
+/* ---------- weekly log tab ---------- */
+.weeknav{display:flex;align-items:center;justify-content:space-between;margin:4px 0 11px;gap:6px}
+.navbtn{border:0;background:none;font-size:24px;color:var(--muted);width:42px;height:42px;border-radius:50%;line-height:1;display:grid;place-items:center;padding:0;flex:none}
+.navbtn:active{background:var(--soft)}
+.navbtn:disabled{opacity:.28;cursor:default}
+.weekrange{font-weight:800;font-size:18px;letter-spacing:-.025em;text-align:center;white-space:nowrap}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:15px 13px 13px;margin-bottom:12px;box-shadow:0 3px 14px #59472a08}
+.weekcard{padding:12px 9px 11px}
+.weekstrip7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wtile{border:1.5px solid transparent;background:var(--soft);border-radius:17px;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:var(--muted);transition:transform .12s ease,background .15s ease}
+.wtile .wdow{font-size:10.5px;font-weight:700;line-height:1}
+.wtile .wnum{font-size:16px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.15}
+.wtile .wmark{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:#d6c9b9}
+.wtile .wmark svg{width:15px;height:15px}
+.wtile .wdot{width:6px;height:6px;border-radius:50%;background:#d9cdbd;display:block}
+.wtile.stamped .wmark{background:var(--pinkbg);color:var(--pinktx)}
+.wtile.clear .wmark{background:var(--butter);color:#d49b3e}
+.wtile.today{box-shadow:0 0 0 2px var(--accent)}
+.wtile.sel{background:var(--accent-soft);border-color:var(--accent)}
+.wtile.future{opacity:.6}
+.wtile:active{transform:scale(.96)}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;padding:0 3px}
+.dayhead b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.dayhead span{font-size:11.5px;color:var(--muted);font-weight:600}
+.frow{display:flex;align-items:center;gap:10px;padding:9px 3px;border-bottom:1px solid var(--line)}
+.frow:last-child{border-bottom:0;padding-bottom:3px}
+.fmini{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;overflow:hidden}
+.fmini .asvg{width:36px;height:36px}
+.ftext{flex:1;min-width:0}
+.ftext b{display:block;font-size:14px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftext small{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden}
+.ftext small .fsvg{flex:none}
+.ftime{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none;font-weight:600}
+.emptyday{text-align:center;padding:16px 14px 22px}
+.peek{position:relative;margin:0 auto;overflow:hidden;display:flex;justify-content:center}
+.peek .peekin{line-height:0;flex:none}
+.peek .peekbar{position:absolute;left:-6%;right:-6%;bottom:0;height:15%;border-radius:12px 12px 0 0;background:var(--soft);border-top:2px solid var(--line)}
+.emptytitle{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:-.02em;margin-top:6px}
+.emptysub{font-size:12px;color:var(--muted);margin-top:5px;opacity:.85}
+.sumhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;padding:0 3px;gap:6px}
+.sectiontitle{font-size:14.5px;font-weight:800;letter-spacing:-.025em}
+.sumtotal{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.sumrow{display:flex;align-items:center;gap:8px;padding:7px 3px}
+.sumrow .fmini{width:34px;height:34px}
+.sumrow .fmini .asvg{width:30px;height:30px}
+.sname{flex:0 0 82px;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strack{flex:1;min-width:20px;height:8px;border-radius:99px;background:var(--track);overflow:hidden}
+.strack i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent));min-width:0}
+.sumrow:nth-child(4n+3) .strack i{background:linear-gradient(90deg,#f7c6cd,#ee9aa8)}
+.sumrow:nth-child(4n+4) .strack i{background:linear-gradient(90deg,#bfe0c6,#8fbc98)}
+.sumrow:nth-child(4n+5) .strack i{background:linear-gradient(90deg,#cfdff2,#9db9d8)}
+.scnt{flex:none;width:32px;text-align:right;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.emptysum{font-size:12px;color:var(--muted);text-align:center;padding:8px 0 6px}
+
+/* ---------- modal / sheet ---------- */
+.modal{position:fixed;inset:0;background:#27231e59;z-index:10;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.sheet{width:min(520px,100%);background:var(--paper);border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto;box-shadow:0 -8px 30px #27231e1f}
+.sheethead{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;letter-spacing:-.025em;margin-bottom:4px;gap:10px}
+.close{border:0;background:var(--soft);border-radius:50%;width:34px;height:34px;font-size:18px;color:var(--muted);display:grid;place-items:center;flex:none;line-height:1;padding:0}
+.hidden{display:none!important}
+.note{font-size:11.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.note.center{text-align:center}
+
+/* feed sheet */
+.feedsheet{text-align:center}
+.feedhead{text-align:left;margin-bottom:0}
+.scene{position:relative;display:flex;flex-direction:column;align-items:center;padding:2px 0 2px}
+.bubble{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:9px 15px;font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:-.02em;position:relative;box-shadow:0 3px 10px #59472a0c;margin-bottom:8px;max-width:100%}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:var(--paper);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg);border-radius:0 0 3px 0}
+.bubble.hungry{color:#c06e55}
+.bubble.happy{color:#557f60}
+.bubble.eat{color:var(--accent-deep)}
+.bubble.starving{color:#7d6684}
+.stage{position:relative;width:204px;height:190px;display:grid;place-items:center;cursor:pointer;-webkit-user-select:none;user-select:none;border-radius:24px}
+.stage:active{background:var(--soft)}
+.stage .animal{transform-origin:50% 92%}
+.fxlayer{position:absolute;inset:0;pointer-events:none}
+.pethint{font-size:11px;color:var(--muted);font-weight:600;margin:-2px 0 7px;letter-spacing:-.01em}
+.levelline{display:flex;align-items:center;justify-content:space-between;margin-top:2px;padding:0 2px}
+.lvbadge2{display:inline-flex;align-items:center;gap:5px;background:var(--chip);color:var(--chipTx);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;letter-spacing:-.01em}
+.lvnext{font-size:11.5px;color:var(--muted);font-weight:500}
+.feedsheet .xpbar{width:100%;height:7px;margin:9px 0 10px}
+.metarow{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-bottom:11px;flex-wrap:wrap}
+.metarow b{color:var(--ink);font-weight:700}
+.metarow .dot{color:#ccc1b1}
+.tierbadge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:-.01em}
+.tierbadge.t1{background:var(--butter);color:#8f6a2a}
+.tierbadge.t2{background:#fbe7b0;color:#7d5a1c}
+/* accessory picker */
+.axpick{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:10px 8px 9px;margin-bottom:12px}
+.axhead{display:flex;justify-content:space-between;align-items:center;padding:0 3px 7px;gap:6px}
+.axhead b{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:-.02em;display:inline-flex;align-items:center;gap:4px}
+.axhead b svg{width:13px;height:13px}
+.axhead span{font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.axgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.axchip{position:relative;border:1.5px solid transparent;background:var(--paper);border-radius:15px;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;min-height:78px}
+.axchip .axico{height:26px;display:grid;place-items:center}
+.axchip .axname{font-size:11px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.axchip .axreq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;font-size:9px;font-weight:700;color:var(--muted);line-height:1.18;min-height:22px;text-align:center;word-break:keep-all}
+.axchip.sel{background:var(--accent-soft);border-color:var(--accent)}
+.axchip.sel .axname{color:var(--ink)}
+.axchip.sel .axreq{color:var(--accent-deep)}
+.axchip.locked{background:var(--soft)}
+.axchip.locked .axico{opacity:.45}
+.axchip.locked .axname{color:var(--muted)}
+.axchip.locked .axreq{color:var(--accent-deep)}
+.axchip.locked .axreq svg{width:9px;height:9px;flex:none}
+.axchip:active{transform:scale(.97)}
+.undo{margin:7px auto 0;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;padding:11px 12px;border-radius:10px;text-decoration:underline;text-decoration-color:#ddd3c3;text-underline-offset:3px}
+.undospace{height:28px}
+
+/* settings & forms */
+.field{margin:13px 0}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:13px;color:var(--ink);outline:none;min-height:46px}
+.field input:focus{border-color:var(--accent)}
+.primary{width:100%;border:0;background:linear-gradient(180deg,var(--bt-hi),var(--bt-lo));color:var(--ink);border-radius:15px;padding:14px;font-weight:800;letter-spacing:-.02em;box-shadow:0 4px 12px #b99d7833;font-size:14.5px}
+.primary:active{filter:brightness(.97)}
+.secondary{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:700;color:var(--ink);min-height:36px;display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;flex:none}
+.secondary:active{background:var(--soft)}
+.textbtn{display:block;width:100%;border:0;background:none;color:var(--muted);font-size:12.5px;padding:12px;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+.settingsline{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;min-height:54px}
+.settingsline:last-of-type{border-bottom:0}
+.settingsline .lbl{min-width:0;font-weight:600;letter-spacing:-.02em}
+.settingsline .val{font-size:12.5px;color:var(--muted);font-weight:600;text-align:right;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settingsline .val.on{color:var(--pinktx)}
+.settingsline .btnwrap{display:flex;align-items:center;gap:7px;flex:none}
+.settingsline .secondary{padding:7px 12px;min-height:34px;font-size:12.5px;border-radius:11px}
+.switch{position:relative;flex:none;width:46px;height:28px;border-radius:999px;border:0;padding:0;background:#e5ded2;transition:background .18s ease;box-shadow:inset 0 1px 2px #59472a14}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--paper);box-shadow:0 1px 3px #59472a33;transition:transform .18s ease}
+.switch.on{background:var(--sw-on)}
+.switch.on::after{transform:translateX(18px)}
+
+/* profile sheet */
+.profbig{display:flex;justify-content:center;margin:6px 0 6px}
+.profbig > *{width:92px;height:92px;border-radius:50%;background:var(--halo);display:grid;place-items:center;overflow:hidden;border:0;flex:none}
+.profbig img{width:100%;height:100%;object-fit:cover;display:block}
+.profbig .asvg{width:84px;height:84px}
+.profname{text-align:center;font-weight:800;font-size:15px;letter-spacing:-.02em;margin-bottom:12px}
+.profbts{display:flex;gap:8px}
+.profbts .primary{flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:0}
+.profbts .secondary{min-height:48px;padding:8px 14px;font-size:13px}
+
+/* theme sheet */
+.themelist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.themecard{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:20px;padding:10px 12px;min-height:74px}
+.themecard.cur{border-color:var(--accent);background:var(--soft)}
+.themecard.locked{opacity:.92}
+.themecard:active{transform:scale(.99)}
+.themepv{width:60px;height:52px;border-radius:14px;display:grid;place-items:center;border:1px solid #0000000f;flex:none}
+.tpaper{width:42px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 2px 6px #00000014}
+.taccent{width:14px;height:14px;border-radius:50%;display:block}
+.tink{width:8px;height:8px;border-radius:50%;display:block}
+.themeinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.themeinfo b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.themeinfo small{font-size:11px;color:var(--muted);font-weight:600}
+.themestatus{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;color:var(--muted);margin-top:2px;line-height:1.3}
+.themestatus.open{color:var(--doneTx)}
+.themestatus.cur{color:var(--accent-deep)}
+.themestatus.locked{color:var(--accent-deep)}
+.themecheck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:800}
+
+/* animal manager / editor */
+.amrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.amrow:last-child{border-bottom:0}
+.ammini{width:46px;height:46px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;overflow:hidden}
+.ammini .asvg{width:42px;height:42px}
+.amtext{flex:1;min-width:0}
+.amtext b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.amtext small{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amrow .secondary{padding:7px 10px;min-height:32px;font-size:12px;border-radius:10px}
+.delbtn{border:0;background:#f7edea;color:#a3624f;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;flex:none;line-height:1.2;min-height:32px}
+.addbtn{margin-top:12px}
+.emptysmall{text-align:center;color:var(--muted);font-size:13px;padding:8px 0 6px}
+.editpreview{display:flex;flex-direction:column;align-items:center;padding:2px 0 4px}
+.editname{font-size:12px;color:var(--muted);font-weight:700;margin-top:0}
+.kindgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kindtile{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid transparent;background:var(--soft);border-radius:16px;padding:6px 2px 5px;font-size:11px;font-weight:700;color:var(--muted);min-width:0}
+.kindtile span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kindtile.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.kindtile:active{transform:scale(.96)}
+
+/* dialog & toast */
+.dialog{position:fixed;inset:0;background:#27231e59;z-index:25;display:flex;align-items:center;justify-content:center;padding:26px}
+.dialogcard{background:var(--paper);border-radius:26px;padding:24px 20px 18px;width:min(340px,100%);box-shadow:0 14px 40px #27231e33}
+.dialogtitle{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.dialogmsg{font-size:13px;color:var(--muted);margin:10px 0 20px;line-height:1.55;white-space:pre-line}
+.dialogbtns{display:flex;gap:9px}
+.dialogbtns button{flex:1;padding:13px;border-radius:15px;font-weight:800}
+.ghostbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.dangerbtn{border:0;background:#cf8a7c;color:#fff;box-shadow:0 4px 12px #bb796d33}
+.okbtn{border:0;background:linear-gradient(180deg,var(--bt-hi),var(--bt-lo));color:var(--ink);box-shadow:0 4px 12px #b99d7833}
+.toasts{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.toast{background:var(--toastbg);color:var(--toasttx);padding:11px 17px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 6px 20px #27231e2e;animation:toastin .22s ease;text-align:center;line-height:1.4}
+.toast.warn{background:#a97a5eeb;color:#fffefa}
+.toast.out{opacity:0;transform:translateY(6px);transition:opacity .24s ease,transform .24s ease}
+@keyframes toastin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* celebrations */
+.cel{position:fixed;inset:0;z-index:45;background:#3a2c2159;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:22px;animation:fadein .22s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.celcard{position:relative;background:linear-gradient(180deg,var(--paper),var(--soft));border-radius:32px;padding:24px 20px 20px;width:min(344px,100%);text-align:center;box-shadow:0 20px 50px #3a2c2140;overflow:hidden;animation:popin .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes popin{0%{transform:scale(.72);opacity:0}100%{transform:scale(1);opacity:1}}
+.celrays{position:absolute;left:50%;top:128px;width:360px;height:360px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#f8dcc0aa 0deg 10deg,#0000 10deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 0 32%,transparent 68%);mask:radial-gradient(circle,#000 0 32%,transparent 68%);animation:spin 26s linear infinite;pointer-events:none}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.celbadge{position:relative;display:inline-flex;align-items:center;gap:5px;background:var(--pinkbg);color:var(--pinktx);font-weight:800;font-size:12px;letter-spacing:.12em;padding:6px 14px;border-radius:999px;margin-bottom:4px}
+.celanima{position:relative;display:flex;justify-content:center;margin:2px 0 2px}
+.celrow{flex-wrap:wrap;gap:0 2px;padding:4px 0 2px}
+.celtitle{position:relative;font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.2;color:var(--ink)}
+.celmsg{position:relative;font-size:13px;color:var(--muted);margin:8px 0 12px;font-weight:600;line-height:1.5}
+.celtreat{position:relative;display:inline-flex;align-items:center;gap:6px;background:var(--butter);border-radius:14px;padding:7px 12px;margin:0 0 12px;font-size:12.5px;font-weight:700;color:#7d5a24}
+.celtreat b{font-weight:800;color:#6d4c1c}
+.celbonus{display:inline-flex;align-items:center;gap:4px;color:var(--accent-deep);font-weight:800}
+.celbonus svg{width:13px;height:13px}
+.celbtn{position:relative;font-size:15px!important;padding:15px!important}
+.cf{position:absolute;top:-14px;font-size:15px;line-height:1;animation:cfall 2.1s linear infinite;pointer-events:none;z-index:1}
+@keyframes cfall{0%{transform:translateY(-14px) rotate(0);opacity:0}8%{opacity:1}100%{transform:translateY(440px) rotate(var(--rot,200deg));opacity:0}}
+
+/* tiny food svg effects */
+.fsvg .fsp{}
+.fsvg.f-t1 .fbody{filter:drop-shadow(0 0 1.2px #f3c86a)}
+.fsvg.f-t2 .fbody{filter:drop-shadow(0 0 1.8px #f0bf4a) saturate(1.25) brightness(1.04)}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brandwrap">
+      <button type="button" class="mascot" id="mascot" onclick="openProfileFromHeader()" aria-label="아이 프로필 바꾸기" title="아이 프로필"></button>
+      <div class="brandtext">
+        <div class="brand">냠냠 공부친구</div>
+        <div class="brandsub" id="brandSub"></div>
+      </div>
+    </div>
+    <button class="gear" type="button" aria-label="설정" title="설정" onclick="showSettings()">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" stroke="currentColor" stroke-width="1.9" style="color:var(--muted)"/><path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a1.95 1.95 0 1 1-2.76 2.76l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47V21a1.95 1.95 0 1 1-3.9 0v-.09a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a1.95 1.95 0 1 1-2.76-2.76l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H3a1.95 1.95 0 1 1 0-3.9h.09a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06a1.95 1.95 0 1 1 2.76-2.76l.06.06a1.6 1.6 0 0 0 1.77.32h.08a1.6 1.6 0 0 0 .97-1.47V3a1.95 1.95 0 1 1 3.9 0v.09a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a1.95 1.95 0 1 1 2.76 2.76l-.06.06a1.6 1.6 0 0 0-.32 1.77v.08a1.6 1.6 0 0 0 1.47.97H21a1.95 1.95 0 1 1 0 3.9h-.09a1.6 1.6 0 0 0-1.47.97Z" stroke="#8b7059" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+  <div id="view"></div>
+</main>
+
+<nav class="tabs" aria-label="주요 화면">
+  <button type="button" class="tab active" data-tab="home" onclick="go('home')" aria-label="동물 친구들">
+    <span class="tabicon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.4" cy="9.6" rx="2.1" ry="2.8" transform="rotate(-18 6.4 9.6)"/><ellipse cx="12" cy="6.4" rx="2.1" ry="2.9"/><ellipse cx="17.6" cy="9.6" rx="2.1" ry="2.8" transform="rotate(18 17.6 9.6)"/><path d="M12 11.2c3.3 0 5.8 2.4 5.8 4.9 0 1.8-1.4 2.9-3.1 2.9-1.1 0-1.9-.5-2.7-.5s-1.6.5-2.7.5c-1.7 0-3.1-1.1-3.1-2.9 0-2.5 2.5-4.9 5.8-4.9Z"/></svg></span>
+    <span>동물 친구들</span>
+  </button>
+  <button type="button" class="tab" data-tab="week" onclick="go('week')" aria-label="주간 기록">
+    <span class="tabicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M3.5 10h17M8 3.2v3.4M16 3.2v3.4"/><path d="M8 14.4h.01M12 14.4h.01M16 14.4h.01" stroke-width="2.4"/></svg></span>
+    <span>주간 기록</span>
+  </button>
+</nav>
+
+<div id="modal" class="hidden"></div>
+<div id="dialog"></div>
+<div id="celebrate"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   냠냠 공부친구 v2.1.1 (v2.1 버그 수정)
+   - v2.1.1: 올클리어 축하 카드의 왕관(crownG)이 SVG 밖에 있어 보이지 않던 문제 수정
+   - v2.1: 처음 설치(빈 저장소)여도 기본 동물 4마리를 자동으로 만들지 않아요.
+     동물이 0마리면 홈·주간 기록에 '아직 등록된 동물이 없어요' 빈 화면을 보여 주고,
+     [+ 첫 동물 친구 추가하기]로 첫 친구를 직접 등록해요. (기존 저장 데이터는 그대로)
+   - 8마리 말랑 모찌 동물(병아리 NEW), 리본·미니 꽃화관·왕관
+   - 아이 프로필(사진/최애 동물), 주간 기록 탭, 별⭐ + 파스텔 테마 4종
+   - 동물 볼 '톡!' 쓰다듬기, 레벨업 간식 업그레이드
+   - localStorage: nyam_animals / nyam_logs / nyam_settings
+   ========================================================= */
+
+/* ---------- 1) 저장소 ---------- */
+const KEYS = { animals:'nyam_animals', logs:'nyam_logs', settings:'nyam_settings' };
+const storage = {
+  get(k, fb){
+    try{ const v = localStorage.getItem(k); return v == null ? fb : JSON.parse(v); }catch(e){ return fb; }
+  },
+  set(k, v){
+    try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; }
+  }
+};
+
+/* ---------- 2) 동물 친구들 8종 ---------- */
+const ANIMALS = {
+  rabbit:  { name:'토끼',   treat:'당근',        food:'carrot',   gold:'황금', ey:66,   gap:13,   ribbon:[70,44,16],  crown:48, flower:[60,48,25] },
+  sheep:   { name:'양',     treat:'클로버',      food:'clover',   gold:'황금', ey:66,   gap:10.5, ribbon:[84,42,-17], crown:38, flower:[60,45,27] },
+  bear:    { name:'곰돌이', treat:'꿀단지',      food:'honey',    gold:'왕',   ey:63,   gap:13,   ribbon:[78,37,16],  crown:27, flower:[60,34,26] },
+  dog:     { name:'강아지', treat:'뼈다귀 간식', food:'bone',     gold:'왕',   ey:63,   gap:13,   ribbon:[79,35,16],  crown:29, flower:[60,32,26] },
+  cat:     { name:'고양이', treat:'생선',        food:'fish',     gold:'황금', ey:65,   gap:13,   ribbon:[74,42,16],  crown:31, flower:[60,37,24] },
+  chick:   { name:'병아리', treat:'옥수수',      food:'corn',     gold:'왕',   ey:66,   gap:13,   ribbon:[75,29,16],  crown:25, flower:[60,38,24] },
+  penguin: { name:'펭귄',   treat:'얼음물고기',  food:'icefish',  gold:'황금', ey:60,   gap:13,   ribbon:[77,26,16],  crown:22, flower:[60,33,24] },
+  panda:   { name:'판다',   treat:'대나무',      food:'bamboo',   gold:'황금', ey:64.5, gap:12.5, ribbon:[78,36,16],  crown:26, flower:[60,34,26] }
+};
+const KINDS = Object.keys(ANIMALS);
+
+/* v2.1: 처음 열어도 기본 동물을 자동으로 채우지 않아요. (v2의 STARTERS 자동 등록 삭제) */
+
+const LV_TITLES = ['아기','꼬마','씩씩이','박사','천재 마스터'];
+const ACCESSORIES = [
+  { id:'none',   name:'없음',       obj:'',              days:0 },
+  { id:'ribbon', name:'리본',       obj:'리본을',        days:3 },
+  { id:'flower', name:'미니 꽃화관', obj:'미니 꽃화관을', days:7 },
+  { id:'crown',  name:'왕관',       obj:'왕관을',        days:14 }
+];
+function accInfo(id){
+  if(id === 'glasses') id = 'flower'; /* v1 선글라스 → v2 미니 꽃화관 */
+  return ACCESSORIES.find(a => a.id === id) || ACCESSORIES[0];
+}
+
+/* 별⭐ 기준: 먹이 1번 = 별 1개, 하루 올클리어 = 보너스 별 2개 (누적, 차감 없음) */
+const THEMES = {
+  cream:      { name:'크림 바닐라', sub:'기본 · 따뜻한 크림', stars:0,   bg:'#fbf6ee', paper:'#fffefa', accent:'#e3a87b', ink:'#43372c' },
+  strawberry: { name:'딸기우유',    sub:'새콤달콤 블러시',   stars:25,  bg:'#fef2f4', paper:'#fffcfd', accent:'#ee96a8', ink:'#3e3338' },
+  lavender:   { name:'연보라 구름', sub:'몽글몽글 라벤더',   stars:60,  bg:'#f5f1fc', paper:'#fdfcff', accent:'#a992dc', ink:'#3e3338' },
+  mint:       { name:'민트 피크닉', sub:'상쾌 귀여운 민트',  stars:100, bg:'#eff8f3', paper:'#fbfffd', accent:'#78b89b', ink:'#313b35' }
+};
+const THEME_ORDER = ['cream','strawberry','lavender','mint'];
+
+/* ---------- 3) KST 로컬 날짜 도우미 (UTC 문자열 변환 없이 순수 날짜 계산) ---------- */
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+function kstParts(ts){
+  const d = new Date((ts == null ? Date.now() : ts) + 9 * 3600000);
+  return { y:d.getUTCFullYear(), m:d.getUTCMonth(), d:d.getUTCDate(), hh:d.getUTCHours(), mm:d.getUTCMinutes(), dow:d.getUTCDay() };
+}
+function kstDateStr(ts){ const p = kstParts(ts); return p.y + '-' + pad2(p.m + 1) + '-' + pad2(p.d); }
+function todayStr(){ return kstDateStr(Date.now()); }
+function kstTimeLabel(ts){
+  const p = kstParts(ts);
+  const h = p.hh; const ampm = h < 12 ? '오전' : '오후';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return ampm + ' ' + h12 + ':' + pad2(p.mm);
+}
+function dateStr(y, m0, d){ return y + '-' + pad2(m0 + 1) + '-' + pad2(d); }
+function addDaysStr(ds, delta){
+  const p = ds.split('-').map(Number);
+  const t = new Date(Date.UTC(p[0], p[1] - 1, p[2] + delta));
+  return t.getUTCFullYear() + '-' + pad2(t.getUTCMonth() + 1) + '-' + pad2(t.getUTCDate());
+}
+const DOW_KO = ['일','월','화','수','목','금','토'];
+
+/* ---------- 4) 상태 ---------- */
+let animals = [], logs = [], settings = { nickname:'', sound:true, allDays:[], theme:'cream', avatarPhoto:'', avatarAnimal:'rabbit' };
+const now0 = kstParts(Date.now());
+let state = { tab:'home', weekSel:todayStr(), sheetId:null, themeFrom:'home', profileFrom:'home', addFromEmpty:false };
+let overlayQueue = [], overlayOpen = false, confirmCb = null;
+let editState = { idx:-1, kind:'rabbit' };
+let petIdx = 0;
+
+/* ---------- 5) 유틸 ---------- */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function uid(){ return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function feedsOf(id){ let n = 0; for(const l of logs) if(l.animalId === id) n++; return n; }
+function todayFeedsOf(id){ const t = todayStr(); let n = 0; for(const l of logs) if(l.animalId === id && l.date === t) n++; return n; }
+function lastTodayLog(id){ const t = todayStr(); for(let i = logs.length - 1; i >= 0; i--) if(logs[i].animalId === id && logs[i].date === t) return logs[i]; return null; }
+function levelInfo(feeds){
+  const lv = Math.floor(feeds / 3) + 1;
+  const into = feeds % 3;
+  return { lv, title: LV_TITLES[Math.min(lv, 5) - 1], into, need: 3, pct: Math.round(into / 3 * 100) };
+}
+function treatTier(lv){ lv = lv || 1; return lv >= 5 ? 2 : (lv >= 3 ? 1 : 0); }
+function treatNameFromBase(kind, base, lv){
+  const m = ANIMALS[kind] || ANIMALS.rabbit;
+  const b = base || m.treat;
+  const t = treatTier(lv);
+  if(t === 1) return '반짝 ' + b;
+  if(t === 2) return m.gold + ' ' + b;
+  return b;
+}
+function treatName(a, lv){ return treatNameFromBase(a.kind, a.treat, lv); }
+function tierBadgeText(kind, lv){
+  const t = treatTier(lv);
+  if(t === 1) return '반짝 간식';
+  if(t === 2) return ((ANIMALS[kind] || ANIMALS.rabbit).gold === '왕' ? '왕 간식' : '황금 간식');
+  return '';
+}
+function starCount(){ return logs.length + 2 * (settings.allDays || []).length; }
+
+/* ---------- 5-1) 지금 기분: 마지막으로 먹은 시각(lastFedAt) 기준 ---------- */
+const MOOD_TEXT = {
+  happy: '배불러요! 최고야!',
+  hungry: '배고파요…',
+  starving: '꼬르륵… 하루가 넘었어요! 🥺'
+};
+const MOOD_CARD_TEXT = { happy:'배불러요! 최고야!', hungry:'배고파요…', starving:'꼬르륵… 하루 넘었어요!' };
+function lastFedAt(id){ let t = 0; for(const l of logs) if(l.animalId === id && l.ts > t) t = l.ts; return t; }
+function moodOf(id){
+  const t = lastFedAt(id);
+  if(!t) return 'starving';
+  const h = (Date.now() - t) / 3600000;
+  if(h < 12) return 'happy';
+  if(h < 24) return 'hungry';
+  return 'starving';
+}
+
+/* ---------- 6) 연속 출석 & 소품 열림 ---------- */
+function feedDateSet(){ const s = new Set(); for(const l of logs) if(l.date) s.add(l.date); return s; }
+function streakInfo(){
+  const set = feedDateSet();
+  const today = todayStr();
+  let cur = 0;
+  let d = set.has(today) ? today : addDaysStr(today, -1);
+  while(set.has(d)){ cur++; d = addDaysStr(d, -1); }
+  const arr = [...set].sort();
+  let best = 0, run = 0, prev = null;
+  for(const ds of arr){
+    if(prev && addDaysStr(prev, 1) === ds) run++; else run = 1;
+    if(run > best) best = run;
+    prev = ds;
+  }
+  return { current:cur, best, todayFed:set.has(today) };
+}
+function unlockedAcc(){ const best = streakInfo().best; return ACCESSORIES.filter(a => a.days > 0 && best >= a.days).map(a => a.id); }
+function dayFeedIds(ds){ const s = new Set(); for(const l of logs) if(l.date === ds) s.add(l.animalId); return s; }
+function dayIsClear(ds){
+  if((settings.allDays || []).includes(ds)) return true;
+  const ids = dayFeedIds(ds);
+  return animals.length > 0 && animals.every(a => ids.has(a.id));
+}
+function weekDates(sel){
+  const p = sel.split('-').map(Number);
+  const wd = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+  const mon = addDaysStr(sel, -((wd + 6) % 7));
+  const out = []; for(let i = 0; i < 7; i++) out.push(addDaysStr(mon, i));
+  return out;
+}
+
+/* ---------- 6-1) 테마 적용 ---------- */
+function applyTheme(){
+  const id = THEMES[settings.theme] ? settings.theme : 'cream';
+  document.documentElement.setAttribute('data-theme', id);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', THEMES[id].bg);
+}
+function themeUnlocked(id){ return starCount() >= (THEMES[id] ? THEMES[id].stars : 0); }
+
+/* =========================================================
+   7) SVG 동물 친구들 (말랑 모찌 화풍 · 코코아 외곽선 #94745c)
+   ========================================================= */
+const OUT = '#94745c', DARK = '#5c4334', MOUTH = '#7a5a45', BLUSH = '#f4b0a3';
+/* plump wide-bottomed mochi silhouette (bear · dog · cat · panda · chick) */
+const WIDE_BODY = 'M60 24 C 78 24 92 36 95 54 C 99 72 99 86 90 96 C 83 103 73 105 60 105 C 47 105 37 103 30 96 C 21 86 21 72 25 54 C 28 36 42 24 60 24 Z';
+
+function blushPair(cx, y, gap, op){
+  return `<ellipse cx="${cx-gap}" cy="${y}" rx="6" ry="3.7" fill="${BLUSH}" opacity="${op}"/><ellipse cx="${cx+gap}" cy="${y}" rx="6" ry="3.7" fill="${BLUSH}" opacity="${op}"/>`;
+}
+function eyesStd(mood, lx, rx, ey){
+  if(mood === 'eat'){
+    return `<path d="M${lx-4.6} ${ey+1.2} Q${lx} ${ey-4.8} ${lx+4.6} ${ey+1.2}" fill="none" stroke="${DARK}" stroke-width="2.8" stroke-linecap="round"/><path d="M${rx-4.6} ${ey+1.2} Q${rx} ${ey-4.8} ${rx+4.6} ${ey+1.2}" fill="none" stroke="${DARK}" stroke-width="2.8" stroke-linecap="round"/>`;
+  }
+  if(mood === 'hungry'){
+    return `<ellipse cx="${lx}" cy="${ey+0.8}" rx="2.5" ry="2.8" fill="${DARK}"/><ellipse cx="${rx}" cy="${ey+0.8}" rx="2.5" ry="2.8" fill="${DARK}"/><circle cx="${lx-0.7}" cy="${ey}" r="0.85" fill="#fff9f1"/><circle cx="${rx-0.7}" cy="${ey}" r="0.85" fill="#fff9f1"/><path d="M${lx-5} ${ey-5.4} Q${lx-1.5} ${ey-8} ${lx+4.3} ${ey-8.8}" fill="none" stroke="#9c7f6b" stroke-width="2.1" stroke-linecap="round"/><path d="M${rx+5} ${ey-5.4} Q${rx+1.5} ${ey-8} ${rx-4.3} ${ey-8.8}" fill="none" stroke="#9c7f6b" stroke-width="2.1" stroke-linecap="round"/>`;
+  }
+  return `<circle cx="${lx}" cy="${ey}" r="3.15" fill="${DARK}"/><circle cx="${rx}" cy="${ey}" r="3.15" fill="${DARK}"/><circle cx="${lx-1.05}" cy="${ey-1.1}" r="1.05" fill="#fff9f1"/><circle cx="${rx-1.05}" cy="${ey-1.1}" r="1.05" fill="#fff9f1"/>`;
+}
+function mouthOpen(cx, my, w){
+  return `<path d="M${cx-w-1} ${my-0.8} Q${cx} ${my-2.6} ${cx+w+1} ${my-0.8} Q${cx+w-0.6} ${my+6.6} ${cx} ${my+6.6} Q${cx-w+0.6} ${my+6.6} ${cx-w-1} ${my-0.8} Z" fill="${MOUTH}"/><ellipse cx="${cx}" cy="${my+4.2}" rx="${w-1.3}" ry="1.9" fill="#f29a9a"/>`;
+}
+function mouthWavy(cx, my, w){
+  w = w || 4.4;
+  const q = w / 2;
+  return `<path d="M${cx-w-1.5} ${my+0.4} q${q} -2.8 ${w} 0 q${q} 2.8 ${w} 0" fill="none" stroke="${MOUTH}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+/* 24시간 넘게 굶은 'starving' 표정: 축 처진 반쯤 감긴 눈 + 짙은 다크서클 + 눈밑 주머니 선 */
+function starvingEyes(lx, rx, ey){
+  function one(x){
+    return `<ellipse cx="${x}" cy="${ey+4.9}" rx="6.4" ry="3.6" fill="#a38f9f" opacity=".58"/>`
+      + `<ellipse cx="${x}" cy="${ey+2.2}" rx="3.9" ry="3.2" fill="#8f7a8b" opacity=".28"/>`
+      + `<path d="M${x-3.25} ${ey+0.2} A 3.25 3.25 0 0 0 ${x+3.25} ${ey+0.2} Z" fill="${DARK}"/>`
+      + `<path d="M${x-4.9} ${ey+0.2} Q${x} ${ey+1.7} ${x+4.9} ${ey+0.2}" fill="none" stroke="#7d6857" stroke-width="2.2" stroke-linecap="round"/>`
+      + `<circle cx="${x-1.1}" cy="${ey+2.5}" r=".75" fill="#fff9f1"/>`
+      + `<path d="M${x-5.4} ${ey+7.2} Q${x} ${ey+10} ${x+5.4} ${ey+7.2}" fill="none" stroke="#8f7a8b" stroke-width="1.9" stroke-linecap="round" opacity=".9"/>`;
+  }
+  return one(lx) + one(rx);
+}
+function pandaStarvingEyes(){
+  function one(x){
+    return `<ellipse cx="${x}" cy="76" rx="6.4" ry="2.5" fill="#a38f9f" opacity=".42"/>`
+      + `<path d="M${x-3.35} 64.3 A 3.35 3.35 0 0 0 ${x+3.35} 64.3 Z" fill="#fffaf3"/>`
+      + `<circle cx="${x}" cy="66.2" r="1.35" fill="#463a34"/>`
+      + `<path d="M${x-5.6} 77.2 Q${x} 80.2 ${x+5.6} 77.2" fill="none" stroke="#8f7a8b" stroke-width="2" stroke-linecap="round"/>`;
+  }
+  return one(47.5) + one(72.5);
+}
+/* 배에서 나는 꼬르륵 소리 + 식은땀 방울 (starving 전용 장식) */
+function starveFx(){
+  return `<g class="starvefx"><path d="M97 24 C 92.4 31.4 89.6 35 89.6 38.2 a7.4 7.4 0 0 0 14.8 0 c0 -3.2 -2.8 -6.8 -7.4 -14.2 Z" fill="#d8eaf7" stroke="#9dbfd6" stroke-width="1.9" stroke-linejoin="round"/>`
+    + `<path d="M93.4 39.4 a4.2 4.2 0 0 0 3.4 3.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>`
+    + `<g fill="none" stroke="#c6b3a1" stroke-width="2" stroke-linecap="round">`
+    + `<path d="M6 77 q4.2 -3.8 8.4 0 q4.2 3.8 8.4 0"/>`
+    + `<path d="M10 86.5 q3.6 -3.2 7.2 0 q3.6 3.2 7.2 0"/>`
+    + `<path d="M4.5 94 q2.8 -2.4 5.6 0 q2.8 2.4 5.6 0"/>`
+    + `</g></g>`;
+}
+
+function rabbitInner(mood){
+  const F = '#fff6ee', IN = '#f8c8c4';
+  const ey = 66, lx = 47, rx = 73;
+  const bl = mood === 'hungry' ? 0.35 : 0.85;
+  let s = '';
+  s += `<path d="M50 54 C 41 46 34 29 38 15 C 41 5 55 4 58 15 C 62 28 60 44 56 54 Z" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  s += `<path d="M70 54 C 79 46 86 29 82 15 C 79 5 65 4 62 15 C 58 28 60 44 64 54 Z" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  s += `<path d="M51 47 C 46 39 42 27 45 19 C 47 14 52 14 54 19 C 56 27 55 39 53 47 Z" fill="${IN}"/>`;
+  s += `<path d="M69 47 C 74 39 78 27 75 19 C 73 14 68 14 66 19 C 64 27 65 39 67 47 Z" fill="${IN}"/>`;
+  s += `<path d="M60 44 C 76 44 88 54 91 68 C 95 82 95 92 87 98 C 81 103 71 105 60 105 C 49 105 39 103 33 98 C 25 92 25 82 29 68 C 32 54 44 44 60 44 Z" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  s += `<ellipse cx="44" cy="100" rx="7.4" ry="4.6" fill="${F}" stroke="${OUT}" stroke-width="2.6"/><ellipse cx="76" cy="100" rx="7.4" ry="4.6" fill="${F}" stroke="${OUT}" stroke-width="2.6"/>`;
+  s += blushPair(60, 78, 22, mood === 'starving' ? 0.16 : bl);
+  if(mood === 'starving'){
+    s += starvingEyes(lx, rx, ey);
+    s += `<ellipse cx="60" cy="74.5" rx="2.7" ry="1.9" fill="#e2aaa5"/>`;
+    s += mouthWavy(60, 81.4, 4.4);
+    return s;
+  }
+  s += eyesStd(mood, lx, rx, ey);
+  s += `<ellipse cx="60" cy="74.5" rx="2.7" ry="1.9" fill="#e9a19a"/>`;
+  if(mood === 'hungry') s += `<ellipse cx="60" cy="80.4" rx="1.9" ry="2.3" fill="${MOUTH}"/>`;
+  else if(mood === 'eat') s += mouthOpen(60, 77.2, 4.3);
+  else s += `<path d="M60 76.4 v1.6 M60 78 q-3.6 3.2 -5.4 .5 M60 78 q3.6 3.2 5.4 .5" fill="none" stroke="${MOUTH}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return s;
+}
+
+function cloudPath(cx, cy, rx, ry, n, bump){
+  const pts = [];
+  for(let i = 0; i < n; i++){ const a = Math.PI * 2 * i / n - Math.PI / 2; pts.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); }
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for(let i = 0; i < n; i++){
+    const p = pts[i], q = pts[(i + 1) % n];
+    const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+    const ang = Math.atan2(my - cy, mx - cx);
+    const ox = mx + Math.cos(ang) * bump, oy = my + Math.sin(ang) * bump;
+    const c1x = p[0] + (ox - p[0]) * 0.86, c1y = p[1] + (oy - p[1]) * 0.86;
+    const c2x = q[0] + (ox - q[0]) * 0.86, c2y = q[1] + (oy - q[1]) * 0.86;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+  }
+  return d + ' Z';
+}
+function sheepInner(mood){
+  const W = '#faf7f2', F = '#f8e0cd', E = '#f2cfb9', IN = '#f6c7bf';
+  const ey = 66, lx = 49.5, rx = 70.5;
+  const bl = mood === 'hungry' ? 0.35 : 0.85;
+  let s = '';
+  s += `<ellipse cx="25" cy="71" rx="10.5" ry="6.6" fill="${E}" stroke="${OUT}" stroke-width="2.8" transform="rotate(-28 25 71)"/>`;
+  s += `<ellipse cx="95" cy="71" rx="10.5" ry="6.6" fill="${E}" stroke="${OUT}" stroke-width="2.8" transform="rotate(28 95 71)"/>`;
+  const puffs = [];
+  for(let i = 0; i < 9; i++){ const a = Math.PI * 2 * i / 9 - Math.PI / 2; puffs.push([60 + 27 * Math.cos(a), 63 + 25 * Math.sin(a), 12.5]); }
+  puffs.push([60, 63, 29]);
+  const circ = puffs.map(q => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${q[2]}"/>`).join('');
+  s += `<g fill="${OUT}" stroke="${OUT}" stroke-width="6.4">${circ}</g><g fill="${W}">${circ}</g>`;
+  s += `<ellipse cx="60" cy="68" rx="25" ry="23" fill="${F}" stroke="${OUT}" stroke-width="2.8"/>`;
+  s += `<path d="M53 49 q3.5 -6 7 0 q3.5 6 7 0" fill="none" stroke="#e2bda0" stroke-width="2.4" stroke-linecap="round"/>`;
+  s += blushPair(60, 76, 16.5, mood === 'starving' ? 0.16 : bl);
+  if(mood === 'starving'){
+    s += starvingEyes(lx, rx, ey);
+    s += `<ellipse cx="60" cy="72.5" rx="2.1" ry="1.5" fill="#dfa39c"/>`;
+    s += mouthWavy(60, 79, 4.0);
+    return s;
+  }
+  s += eyesStd(mood, lx, rx, ey);
+  s += `<ellipse cx="60" cy="72.5" rx="2.1" ry="1.5" fill="#e39b93"/>`;
+  if(mood === 'hungry') s += `<ellipse cx="60" cy="78.6" rx="1.8" ry="2.2" fill="${MOUTH}"/>`;
+  else if(mood === 'eat') s += mouthOpen(60, 76, 4.0);
+  else s += `<path d="M60 74.4 v1.3 M60 75.7 q-3.2 3 -4.8 .5 M60 75.7 q3.2 3 4.8 .5" fill="none" stroke="${MOUTH}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return s;
+}
+
+function bearInner(mood){
+  const F = '#f8dcc2', E = '#f5d0b1', IN = '#f3bfa2';
+  const ey = 63, lx = 47, rx = 73;
+  const bl = mood === 'hungry' ? 0.35 : 0.85;
+  let s = '';
+  s += `<circle cx="34" cy="32" r="12.5" fill="${F}" stroke="${OUT}" stroke-width="3.1"/><circle cx="86" cy="32" r="12.5" fill="${F}" stroke="${OUT}" stroke-width="3.1"/>`;
+  s += `<circle cx="34" cy="32" r="6" fill="${IN}"/><circle cx="86" cy="32" r="6" fill="${IN}"/>`;
+  s += `<path d="${WIDE_BODY}" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  s += `<ellipse cx="60" cy="82" rx="17.5" ry="12.5" fill="#fdeedd"/>`;
+  s += blushPair(60, 75, 24.5, mood === 'starving' ? 0.16 : bl);
+  if(mood === 'starving'){
+    s += starvingEyes(lx, rx, ey);
+    s += `<ellipse cx="60" cy="75.5" rx="3.5" ry="2.6" fill="#7a6353"/>`;
+    s += mouthWavy(60, 82.6, 4.2);
+    return s;
+  }
+  s += eyesStd(mood, lx, rx, ey);
+  s += `<ellipse cx="60" cy="75.5" rx="3.5" ry="2.6" fill="${MOUTH}"/>`;
+  if(mood === 'hungry') s += `<ellipse cx="60" cy="82.4" rx="1.9" ry="2.3" fill="${MOUTH}"/>`;
+  else if(mood === 'eat') s += mouthOpen(60, 80, 4.2);
+  else s += `<path d="M60 78 v1.4 M60 79.4 q-3.6 3.2 -5.4 .5 M60 79.4 q3.6 3.2 5.4 .5" fill="none" stroke="${MOUTH}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return s;
+}
+
+function dogInner(mood){
+  const F = '#f0d7b8', E = '#e4c39c', MZ = '#fbeedd';
+  const ey = 63, lx = 47, rx = 73;
+  const bl = mood === 'hungry' ? 0.35 : 0.85;
+  let s = '';
+  s += `<path d="M33 36 C 19 34 10 50 12 68 C 13 80 25 83 31 73 C 36 62 37 48 33 36 Z" fill="${E}" stroke="${OUT}" stroke-width="3.1" stroke-linejoin="round"/>`;
+  s += `<path d="M87 36 C 101 34 110 50 108 68 C 107 80 95 83 89 73 C 84 62 83 48 87 36 Z" fill="${E}" stroke="${OUT}" stroke-width="3.1" stroke-linejoin="round"/>`;
+  s += `<path d="${WIDE_BODY}" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  s += `<ellipse cx="47" cy="51" rx="3.6" ry="2.3" fill="#f9e6cd"/><ellipse cx="73" cy="51" rx="3.6" ry="2.3" fill="#f9e6cd"/>`;
+  s += `<ellipse cx="60" cy="82" rx="16.5" ry="12" fill="${MZ}"/>`;
+  s += blushPair(60, 74, 24.5, mood === 'starving' ? 0.16 : bl);
+  if(mood === 'starving'){
+    s += starvingEyes(lx, rx, ey);
+    s += `<ellipse cx="60" cy="76" rx="3.8" ry="2.8" fill="#6b5a50"/>`;
+    s += mouthWavy(60, 82.8, 4.4);
+    return s;
+  }
+  s += eyesStd(mood, lx, rx, ey);
+  s += `<ellipse cx="60" cy="76" rx="3.8" ry="2.8" fill="#6b5a50"/>`;
+  if(mood === 'hungry'){
+    s += `<ellipse cx="60" cy="82.6" rx="1.9" ry="2.3" fill="${MOUTH}"/>`;
+  } else if(mood === 'eat'){
+    s += mouthOpen(60, 80, 4.4);
+  } else {
+    s += `<ellipse cx="60" cy="86.6" rx="3.1" ry="2.7" fill="#f29a9a"/>`;
+    s += `<path d="M60 78.6 v1.4 M60 80 q-3.6 3.2 -5.4 .5 M60 80 q3.6 3.2 5.4 .5" fill="none" stroke="${MOUTH}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return s;
+}
+
+function catInner(mood){
+  const F = '#f9ebd8', IN = '#f6c7bf', ST = '#e3c19d';
+  const ey = 65, lx = 47, rx = 73;
+  const bl = mood === 'hungry' ? 0.35 : 0.85;
+  let s = '';
+  s += `<path d="M36 54 C 31 41 29 28 34 19 C 43 21 53 30 58 41 Z" fill="${F}" stroke="${OUT}" stroke-width="3.1" stroke-linejoin="round"/>`;
+  s += `<path d="M84 54 C 89 41 91 28 86 19 C 77 21 67 30 62 41 Z" fill="${F}" stroke="${OUT}" stroke-width="3.1" stroke-linejoin="round"/>`;
+  s += `<path d="M40 45 C 37 37 36 30 38 25 C 43 27 48 32 51 39 Z" fill="${IN}"/><path d="M80 45 C 83 37 84 30 82 25 C 77 27 72 32 69 39 Z" fill="${IN}"/>`;
+  s += `<path d="${WIDE_BODY}" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  s += `<path d="M55.2 34 v5.6 M60 31.8 v6.6 M64.8 34 v5.6" fill="none" stroke="${ST}" stroke-width="2.6" stroke-linecap="round"/>`;
+  s += `<path d="M26 74 l-11 -2.4 M26 79 l-11 2.6 M94 74 l11 -2.4 M94 79 l11 2.6" fill="none" stroke="${OUT}" stroke-width="1.9" stroke-linecap="round" opacity=".8"/>`;
+  s += blushPair(60, 75, 22.5, mood === 'starving' ? 0.16 : bl);
+  if(mood === 'starving'){
+    s += starvingEyes(lx, rx, ey);
+    s += `<path d="M57.3 72.2 Q60 70.9 62.7 72.2 Q60 75.4 57.3 72.2 Z" fill="#e2a49d"/>`;
+    s += mouthWavy(60, 79.6, 4.2);
+    return s;
+  }
+  s += eyesStd(mood, lx, rx, ey);
+  s += `<path d="M57.3 72.2 Q60 70.9 62.7 72.2 Q60 75.4 57.3 72.2 Z" fill="#e79f97"/>`;
+  if(mood === 'hungry') s += `<ellipse cx="60" cy="79.2" rx="1.9" ry="2.3" fill="${MOUTH}"/>`;
+  else if(mood === 'eat') s += mouthOpen(60, 76.6, 4.3);
+  else s += `<path d="M60 74.6 v1.4 M60 76 q-3.4 3.2 -5 .5 M60 76 q3.4 3.2 5 .5" fill="none" stroke="${MOUTH}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return s;
+}
+
+/* NEW v2: 병아리 (버터 옐로우 모찌 · 삐죽 깃털 · 주황 부리 · 옥수수) */
+function chickInner(mood){
+  const F = '#fbe3a1', F2 = '#fdf3c8', WG = '#f8d98a', BK = '#f29b4b', BKE = '#c9814a';
+  const ey = 66, lx = 47, rx = 73;
+  const bl = mood === 'hungry' ? 0.35 : 0.85;
+  let s = '';
+  s += `<path d="M55 33 C 49 27 47 16 53 9 C 54 15 60 16 64 12 C 62 18 63 26 64 32 Z" fill="${WG}" stroke="${OUT}" stroke-width="2.8" stroke-linejoin="round"/>`;
+  s += `<path d="M60 30 C 78 30 91 42 94 58 C 98 74 98 88 89 96 C 82 102 72 105 60 105 C 48 105 38 102 31 96 C 22 88 22 74 26 58 C 29 42 42 30 60 30 Z" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  s += `<ellipse cx="60" cy="86" rx="26" ry="16" fill="${F2}"/>`;
+  s += `<ellipse cx="46" cy="104" rx="7.6" ry="3.9" fill="${BK}" stroke="${BKE}" stroke-width="2.2"/><ellipse cx="74" cy="104" rx="7.6" ry="3.9" fill="${BK}" stroke="${BKE}" stroke-width="2.2"/>`;
+  s += `<path d="M28 70 C 19 71 16 82 22 88 C 28 92 35 87 36 78 C 35 74 32 71 28 70 Z" fill="${WG}" stroke="${OUT}" stroke-width="2.9" stroke-linejoin="round"/>`;
+  s += `<path d="M92 70 C 101 71 104 82 98 88 C 92 92 85 87 84 78 C 85 74 88 71 92 70 Z" fill="${WG}" stroke="${OUT}" stroke-width="2.9" stroke-linejoin="round"/>`;
+  s += blushPair(60, 81, 22.5, mood === 'starving' ? 0.16 : bl);
+  s += `<path d="M53.4 75.4 C 55.4 71 64.6 71 66.6 75.4 C 66.6 79.6 63.4 82 60 82 C 56.6 82 53.4 79.6 53.4 75.4 Z" fill="${BK}" stroke="${BKE}" stroke-width="1.9" stroke-linejoin="round"/>`;
+  s += `<path d="M55.4 75.5 Q60 73.4 64.6 75.5" fill="none" stroke="#ffd59a" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>`;
+  if(mood === 'starving'){
+    s += starvingEyes(lx, rx, ey);
+    s += mouthWavy(60, 88.6, 4.2);
+    return s;
+  }
+  s += eyesStd(mood, lx, rx, ey);
+  if(mood === 'hungry') s += `<ellipse cx="60" cy="87.4" rx="1.9" ry="2.3" fill="${MOUTH}"/>`;
+  else if(mood === 'eat') s += `<ellipse cx="60" cy="83.6" rx="3.1" ry="2.4" fill="${MOUTH}"/>`;
+  return s;
+}
+
+function penguinInner(mood){
+  const F = '#c7d7e6', B = '#fffdf7', FL = '#b6c9dd', BK = '#f3ad6c', BKE = '#c98c5c';
+  const ey = 60, lx = 47, rx = 73;
+  const bl = mood === 'hungry' ? 0.35 : 0.8;
+  let s = '';
+  s += `<path d="M30 58 C 19 62 12 79 17 92 C 23 96 33 86 35 74 Z" fill="${FL}" stroke="${OUT}" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<path d="M90 58 C 101 62 108 79 103 92 C 97 96 87 86 85 74 Z" fill="${FL}" stroke="${OUT}" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<path d="M60 20 C 79 20 92 40 94 62 C 96 84 83 104 60 104 C 37 104 24 84 26 62 C 28 40 41 20 60 20 Z" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  s += `<ellipse cx="60" cy="82" rx="28" ry="22" fill="${B}"/>`;
+  s += `<ellipse cx="47" cy="104" rx="7.5" ry="3.6" fill="${BK}" stroke="${BKE}" stroke-width="2.2"/><ellipse cx="73" cy="104" rx="7.5" ry="3.6" fill="${BK}" stroke="${BKE}" stroke-width="2.2"/>`;
+  s += blushPair(60, 70, 18.5, mood === 'starving' ? 0.16 : bl);
+  if(mood === 'starving'){
+    s += starvingEyes(lx, rx, ey);
+    s += `<path d="M55 69.8 Q60 66.8 65 69.8 Q60 77 55 69.8 Z" fill="#efb175" stroke="${BKE}" stroke-width="2" stroke-linejoin="round"/>`;
+    s += mouthWavy(60, 83.4, 3.8);
+    return s;
+  }
+  s += eyesStd(mood, lx, rx, ey);
+  if(mood === 'eat'){
+    s += `<path d="M53.8 67 Q60 64 66.2 67 Q60 71 53.8 67 Z" fill="${BK}" stroke="${BKE}" stroke-width="2" stroke-linejoin="round"/>`;
+    s += `<path d="M55 70.6 Q60 69 65 70.6 Q62.5 78.4 60 78.4 Q57.5 78.4 55 70.6 Z" fill="#ea9a54" stroke="${BKE}" stroke-width="2" stroke-linejoin="round"/>`;
+  } else if(mood === 'hungry'){
+    s += `<path d="M54.6 69 Q60 66.2 65.4 69 Q60 75.6 54.6 69 Z" fill="${BK}" stroke="${BKE}" stroke-width="2" stroke-linejoin="round"/>`;
+    s += `<ellipse cx="60" cy="80.6" rx="1.8" ry="2.2" fill="${MOUTH}"/>`;
+  } else {
+    s += `<path d="M53.8 68.4 Q60 65.4 66.2 68.4 Q60 76.2 53.8 68.4 Z" fill="${BK}" stroke="${BKE}" stroke-width="2" stroke-linejoin="round"/>`;
+  }
+  return s;
+}
+
+function pandaInner(mood){
+  const F = '#fffaf3', D = '#6e6058', DD = '#463a34', DS = '#5c4f47';
+  const ey = 64.5;
+  const bl = mood === 'hungry' ? 0.35 : 0.8;
+  let s = '';
+  s += `<circle cx="32" cy="31" r="13" fill="${D}" stroke="${DS}" stroke-width="3"/><circle cx="88" cy="31" r="13" fill="${D}" stroke="${DS}" stroke-width="3"/>`;
+  s += `<path d="${WIDE_BODY}" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  s += `<ellipse cx="46.5" cy="64.5" rx="9.2" ry="11.5" fill="${D}" transform="rotate(20 46.5 64.5)"/><ellipse cx="73.5" cy="64.5" rx="9.2" ry="11.5" fill="${D}" transform="rotate(-20 73.5 64.5)"/>`;
+  if(mood === 'starving'){
+    s += pandaStarvingEyes();
+  } else if(mood === 'eat'){
+    s += `<path d="M42.5 65.4 Q47.5 59.2 52.5 65.4" fill="none" stroke="#fffaf3" stroke-width="2.8" stroke-linecap="round"/><path d="M67.5 65.4 Q72.5 59.2 77.5 65.4" fill="none" stroke="#fffaf3" stroke-width="2.8" stroke-linecap="round"/>`;
+  } else if(mood === 'hungry'){
+    s += `<circle cx="47.5" cy="66.2" r="3" fill="#fffaf3"/><circle cx="72.5" cy="66.2" r="3" fill="#fffaf3"/><circle cx="47.8" cy="67" r="1.75" fill="${DD}"/><circle cx="72.8" cy="67" r="1.75" fill="${DD}"/>`;
+    s += `<path d="M36.5 51.6 Q42.5 47.8 49.5 49.4" fill="none" stroke="${D}" stroke-width="2.4" stroke-linecap="round"/><path d="M83.5 51.6 Q77.5 47.8 70.5 49.4" fill="none" stroke="${D}" stroke-width="2.4" stroke-linecap="round"/>`;
+  } else {
+    s += `<circle cx="47.5" cy="64.8" r="3.5" fill="#fffaf3"/><circle cx="72.5" cy="64.8" r="3.5" fill="#fffaf3"/><circle cx="47.9" cy="65.2" r="2.05" fill="${DD}"/><circle cx="72.9" cy="65.2" r="2.05" fill="${DD}"/>`;
+  }
+  s += blushPair(60, 77, 26.5, mood === 'starving' ? 0.16 : bl);
+  s += `<ellipse cx="60" cy="75.5" rx="3.4" ry="2.5" fill="${DS}"/>`;
+  if(mood === 'starving') s += mouthWavy(60, 82.4, 4.2);
+  else if(mood === 'hungry') s += `<ellipse cx="60" cy="82" rx="1.9" ry="2.3" fill="${MOUTH}"/>`;
+  else if(mood === 'eat') s += mouthOpen(60, 79.6, 4.2);
+  else s += `<path d="M60 77.8 v1.5 M60 79.3 q-3.4 3.2 -5 .5 M60 79.3 q3.4 3.2 5 .5" fill="none" stroke="${MOUTH}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return s;
+}
+
+function animalInner(kind, mood){
+  switch(kind){
+    case 'sheep': return sheepInner(mood);
+    case 'bear': return bearInner(mood);
+    case 'dog': return dogInner(mood);
+    case 'cat': return catInner(mood);
+    case 'chick': return chickInner(mood);
+    case 'penguin': return penguinInner(mood);
+    case 'panda': return pandaInner(mood);
+    default: return rabbitInner(mood);
+  }
+}
+
+/* ---------- 소품: 리본 · 미니 꽃화관 · 왕관 ---------- */
+/* plump satin ribbon bow — snug on the ear/head seam */
+function ribbonG(ax, ay, rot, s){
+  s = s || 0.95; rot = rot == null ? 16 : rot;
+  return `<g class="ribbonbow" transform="translate(${ax} ${ay}) rotate(${rot}) scale(${s})">
+    <path d="M-0.5 1 C -6.5 -7.6 -18.6 -9 -19.6 -1.6 C -20.4 5.2 -8.4 6.8 -0.5 2.2 Z" fill="#f8a9ba" stroke="${OUT}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M0.5 1 C 6.5 -7.6 18.6 -9 19.6 -1.6 C 20.4 5.2 8.4 6.8 0.5 2.2 Z" fill="#f8a9ba" stroke="${OUT}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M-13.6 -3.2 C -10.6 -5.6 -6.2 -4.8 -3.4 -2.2" fill="none" stroke="#fde0e6" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M13.6 -3.2 C 10.6 -5.6 6.2 -4.8 3.4 -2.2" fill="none" stroke="#fde0e6" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0.6" rx="4.1" ry="4.9" fill="#f28fa5" stroke="${OUT}" stroke-width="2.1"/>
+    <path d="M-1.7 -1.4 C -0.6 -2.6 0.9 -2.5 1.8 -1.4" fill="none" stroke="#fbd3dc" stroke-width="1.3" stroke-linecap="round"/>
+  </g>`;
+}
+function quadX(a, b, c, t){ const u = 1 - t; return u * u * a + 2 * u * t * b + t * t * c; }
+function quadY(a, b, c, t){ const u = 1 - t; return u * u * a + 2 * u * t * b + t * t * c; }
+function blossom(cx, cy, r, col){
+  let s = '';
+  for(let i = 0; i < 5; i++){
+    const a = Math.PI * 2 * i / 5 - Math.PI / 2;
+    s += `<circle cx="${(cx + Math.cos(a) * r * 0.86).toFixed(1)}" cy="${(cy + Math.sin(a) * r * 0.86).toFixed(1)}" r="${(r * 0.62).toFixed(1)}" fill="${col}" stroke="${OUT}" stroke-width="1.05"/>`;
+  }
+  s += `<circle cx="${cx}" cy="${cy}" r="${(r * 0.42).toFixed(1)}" fill="#f4c65f" stroke="${OUT}" stroke-width="0.95"/>`;
+  return s;
+}
+/* 미니 꽃화관: 세이지 민트 잎 밴드 + 작은 파스텔 꽃 5송이 */
+function flowerCrownG(cx, y, half){
+  const xL = cx - half, xR = cx + half;
+  let s = `<g class="flowercrown">`;
+  s += `<path d="M${xL} ${y + 6} Q${cx} ${y - 8} ${xR} ${y + 6}" fill="none" stroke="#9fbf98" stroke-width="3.4" stroke-linecap="round"/>`;
+  s += `<path d="M${xL} ${y + 6} Q${cx} ${y - 8} ${xR} ${y + 6}" fill="none" stroke="#c6ddbe" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>`;
+  const leaves = [[-0.68, -38, '#a9c6a2'], [-0.36, -26, '#b6d0ae'], [0.36, 26, '#b6d0ae'], [0.68, 38, '#a9c6a2']];
+  for(const [t, ang, col] of leaves){
+    const px = quadX(xL, cx, xR, (t + 1) / 2), py = quadY(y + 6, y - 8, y + 6, (t + 1) / 2);
+    s += `<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="4" ry="2" fill="${col}" stroke="${OUT}" stroke-width="1.05" transform="rotate(${ang} ${px.toFixed(1)} ${py.toFixed(1)})"/>`;
+  }
+  const cols = ['#f8e2a2', '#fff6e2', '#f9b8c4', '#d6c4ee', '#f8e2a2'];
+  for(let i = 0; i < 5; i++){
+    const t = i / 4;
+    const px = quadX(xL, cx, xR, t), py = quadY(y + 6, y - 8, y + 6, t);
+    const r = i === 2 ? 4.6 : ((i === 0 || i === 4) ? 3.8 : 4.1);
+    s += blossom(Number(px.toFixed(1)), Number(py.toFixed(1)), r, cols[i]);
+  }
+  s += `</g>`;
+  return s;
+}
+function crownG(cx, by, sc){
+  return `<g class="crownacc" transform="translate(${cx} ${by})${sc ? ' scale(' + sc + ')' : ''}">
+    <path d="M-15 0 L-16.5 -11.5 L-8 -5.2 L0 -15.5 L8 -5.2 L16.5 -11.5 L15 0 Z" fill="#f9d77e" stroke="${OUT}" stroke-width="2.4" stroke-linejoin="round"/>
+    <rect x="-15.5" y="-3.6" width="31" height="6" rx="3" fill="#f4c65f" stroke="${OUT}" stroke-width="2.2"/>
+    <circle cx="-16.5" cy="-12.2" r="2.5" fill="#f7a8b8" stroke="${OUT}" stroke-width="1.7"/>
+    <circle cx="0" cy="-16.4" r="2.7" fill="#f7a8b8" stroke="${OUT}" stroke-width="1.7"/>
+    <circle cx="16.5" cy="-12.2" r="2.5" fill="#f7a8b8" stroke="${OUT}" stroke-width="1.7"/>
+    <circle cx="-7.5" cy="-0.6" r="1.7" fill="#a9d8bf"/><circle cx="0" cy="-0.6" r="1.9" fill="#f7a8b8"/><circle cx="7.5" cy="-0.6" r="1.7" fill="#a9d8bf"/>
+    <path d="M21.5 -13.5 l1.15 2.7 2.7 1.15 -2.7 1.15 -1.15 2.7 -1.15 -2.7 -2.7 -1.15 2.7 -1.15 Z" fill="#fff3c4" stroke="#e6c26a" stroke-width=".7"/>
+  </g>`;
+}
+function accessoryInner(kind, acc){
+  const m = ANIMALS[kind] || ANIMALS.rabbit;
+  if(acc === 'ribbon') return ribbonG(m.ribbon[0], m.ribbon[1], m.ribbon[2], 0.95);
+  if(acc === 'flower') return flowerCrownG(m.flower[0], m.flower[1], m.flower[2]);
+  if(acc === 'crown') return crownG(60, m.crown);
+  return '';
+}
+function animalSvg(kind, mood, size, accessory){
+  if(!ANIMALS[kind]) kind = 'rabbit';
+  if(!mood) mood = 'happy';
+  const s = size || 96;
+  const acc = accessory && accessory !== 'none' ? (accInfo(accessory).id) : '';
+  let inner = animalInner(kind, mood);
+  let accHtml = acc ? accessoryInner(kind, acc) : '';
+  if(mood === 'starving'){
+    /* 24시간 넘게 굶은 모습: 홀쭉 + 홀쩍한 볼 + 다크서클 + 꼬르륵 */
+    const tr = '<g transform="translate(60 104) scale(.86 1.04) translate(-60 -104)">';
+    inner = tr + inner + '</g>' + starveFx();
+    if(accHtml) accHtml = tr + accHtml + '</g>';
+  }
+  return `<svg class="asvg asvg-${kind} m-${mood}${acc ? ' acc-' + acc : ''}" viewBox="0 0 120 120" width="${s}" height="${s}" role="img" aria-label="${ANIMALS[kind].name}">${inner}${accHtml}</svg>`;
+}
+
+/* ---------- 작은 아이콘들 ---------- */
+function starSvg(s, fill){ s = s || 14; return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M12 2.6l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.4l-5.6 3.2 1.3-6.2L3 9.1l6.3-.7z" fill="${fill || '#f2c26d'}" stroke="${fill || '#f2c26d'}" stroke-width="1.4" stroke-linejoin="round"/></svg>`; }
+function pawSvg(fill){ return `<svg viewBox="0 0 24 24" fill="${fill || 'currentColor'}" aria-hidden="true"><ellipse cx="6.4" cy="9.6" rx="2.3" ry="3" transform="rotate(-18 6.4 9.6)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="3.1"/><ellipse cx="17.6" cy="9.6" rx="2.3" ry="3" transform="rotate(18 17.6 9.6)"/><path d="M12 11.4c3.4 0 6 2.5 6 5 0 1.8-1.5 3-3.2 3-1.1 0-2-.5-2.8-.5s-1.7.5-2.8.5c-1.7 0-3.2-1.2-3.2-3 0-2.5 2.6-5 6-5Z"/></svg>`; }
+function crownIcon(fill, hi){
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.2l4.6 3.6L12 4.4l4.4 7.4L21 8.2l-1.7 10H4.7L3 8.2Z" fill="${fill || '#f4c65f'}" stroke="${hi || '#c99344'}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="3.2" cy="7.4" r="1.5" fill="#f7a8b8"/><circle cx="12" cy="3.9" r="1.6" fill="#f7a8b8"/><circle cx="20.8" cy="7.4" r="1.5" fill="#f7a8b8"/></svg>`;
+}
+function sparkSvg(fill, s){ s = s || 14; return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M12 2.4l2.3 6.6 6.8.6-5.2 4.4 1.6 6.6L12 17l-5.5 3.6 1.6-6.6L2.9 9.6l6.8-.6z" fill="${fill || '#f6b28f'}"/></svg>`; }
+function lockSvg(s){
+  s = s || 11;
+  return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3" fill="#b9a894"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#b9a894" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+}
+function heartSvg(s){ s = s || 14; return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M12 20.5C6.2 16.6 3.2 13.2 3.2 9.6 3.2 6.9 5.2 4.9 7.8 4.9c1.8 0 3.3.9 4.2 2.4.9-1.5 2.4-2.4 4.2-2.4 2.6 0 4.6 2 4.6 4.7 0 3.6-3 7-8.8 10.9z" fill="#f6a6b5"/></svg>`; }
+
+/* ---------- 간식 SVG (+ 레벨업 반짝/황금 업그레이드) ---------- */
+function foodSvg(kind, size, lv){
+  const s = size || 22;
+  const f = (ANIMALS[kind] || ANIMALS.rabbit).food;
+  const tier = treatTier(lv || 1);
+  let deco = '';
+  if(tier >= 1){
+    deco += `<path class="fsp" d="M39 5.6 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5 Z" fill="#f7c964" stroke="#e0aa46" stroke-width=".8"/>`;
+    deco += `<path class="fsp" d="M7.5 30 l1.1 2.5 2.5 1.1 -2.5 1.1 -1.1 2.5 -1.1 -2.5 -2.5 -1.1 2.5 -1.1 Z" fill="#fbe2a0" stroke="#e6c26a" stroke-width=".6"/>`;
+  }
+  if(tier === 2){
+    deco += `<circle cx="24" cy="25" r="21.5" fill="#fbe28e" opacity=".42"/><circle cx="24" cy="25" r="21.5" fill="none" stroke="#f0c864" stroke-width="1.4" stroke-dasharray="2 3"/>`;
+  }
+  let badge = '';
+  if(tier === 2){
+    badge = `<g class="fcrown"><path d="M5.4 12.4 L5.9 6.4 L9.2 9 L11.6 4.8 L14 9 L17.3 6.4 L17.8 12.4 Z" fill="#f9d77e" stroke="${OUT}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="11.6" cy="9.2" r="1.1" fill="#f28fa5"/></g>`;
+  }
+  return `<svg class="fsvg f-t${tier}" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true">${deco}<g class="fbody">${foodInner(f)}</g>${badge}</svg>`;
+}
+function foodInner(f){
+  const O = '#94745c';
+  if(f === 'clover'){
+    const leaf = 'M0 0 C -2.4 -2.4 -9.2 -3 -9.2 -8.2 C -9.2 -12.2 -4.2 -13.4 -1.6 -10.8 C -0.8 -10 0 -9 0 -8 C 0 -9 0.8 -10 1.6 -10.8 C 4.2 -13.4 9.2 -12.2 9.2 -8.2 C 9.2 -3 2.4 -2.4 0 0 Z';
+    let s = `<path d="M25 23 q-1.4 11 3 20" fill="none" stroke="#7fa575" stroke-width="2.8" stroke-linecap="round"/>`;
+    s += `<g transform="translate(24 20) scale(.95)">`;
+    [0, 90, 180, 270].forEach(a => { s += `<path d="${leaf}" fill="#96bb8b" stroke="${O}" stroke-width="2.2" stroke-linejoin="round" transform="rotate(${a})"/>`; });
+    s += `<circle r="2" fill="#7fa575"/></g>`;
+    return s;
+  }
+  if(f === 'honey'){
+    return `<rect x="9" y="18" width="30" height="23" rx="9" fill="#f7cf8d" stroke="${O}" stroke-width="2.4"/>
+      <rect x="7" y="10.5" width="34" height="9" rx="4.5" fill="#e8b170" stroke="${O}" stroke-width="2.4"/>
+      <path d="M13 24.5 q2.8 4.6 5.6 0 q2.8 4.6 5.6 0 q2.8 4.6 5.6 0 q2.8 4.6 5.6 0" fill="none" stroke="#dfa35c" stroke-width="2" stroke-linecap="round"/>
+      <path d="M24 36.5 c-2.4 -1.8 -4 -3.2 -4 -5.2 a2.4 2.4 0 0 1 4 -1.6 a2.4 2.4 0 0 1 4 1.6 c0 2 -1.6 3.4 -4 5.2 Z" fill="#fff4df"/>`;
+  }
+  if(f === 'bone'){
+    return `<g transform="translate(24 24) rotate(-32) scale(.86)"><path d="M-19 -4 C-19 -9 -12 -11 -8 -7 C-4 -11 4 -11 8 -7 C12 -11 19 -9 19 -4 C19 -1 17 0 16 0 C17 0 19 1 19 4 C19 9 12 11 8 7 C4 11 -4 11 -8 7 C-12 11 -19 9 -19 4 C-19 1 -17 0 -16 0 C-17 0 -19 -1 -19 -4 Z" fill="#fff6e6" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><path d="M-8 -2 q4 2 8 0 q4 -2 8 0" fill="none" stroke="#e3d0b6" stroke-width="1.8" stroke-linecap="round"/></g>`;
+  }
+  if(f === 'fish'){
+    return `<path d="M31 24 L 43 14.5 Q 38.5 24 43 33.5 Z" fill="#f6c3a5" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 24 C 10 12 25 12 32 24 C 25 36 10 36 6 24 Z" fill="#f6c3a5" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15.5" cy="21.6" r="1.8" fill="#5c4334"/><path d="M19 27.5 q3.4 2.2 5.6 0" fill="none" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/><path d="M18 14.6 q3.5 1.4 6.4 4" fill="none" stroke="${O}" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>`;
+  }
+  if(f === 'corn'){
+    return `<g transform="translate(24 25)">
+      <path d="M-10 14 C -16 6 -15 -6 -8 -14 C -6 -6 -3 4 1 10 Z" fill="#a7c88f" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M10 14 C 16 6 15 -6 8 -14 C 6 -6 3 4 -1 10 Z" fill="#93b983" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>
+      <g transform="rotate(22 0 -3)">
+        <ellipse cx="0" cy="-3" rx="8.4" ry="15" fill="#f8d268" stroke="${O}" stroke-width="2.4"/>
+        <path d="M-7 -10 h14 M-8.4 -4.5 h16.8 M-8.4 1.5 h16.8 M-6.6 7 h13.2 M0 -17 v28" stroke="#dfa943" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>`;
+  }
+  if(f === 'sunflower'){
+    let s = `<path d="M24 30 q0 8 -2 15" fill="none" stroke="#8fb484" stroke-width="2.8" stroke-linecap="round"/><path d="M23 38 C 17 34 13 35 10.5 37 C 14 40 19 41 23 38 Z" fill="#9dbb8a" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    for(let i = 0; i < 8; i++) s += `<ellipse cx="24" cy="9.6" rx="4" ry="5.8" fill="#f7d488" stroke="${O}" stroke-width="2" transform="rotate(${i * 45} 24 20.5)"/>`;
+    s += `<circle cx="24" cy="20.5" r="7.2" fill="#b98a5e" stroke="${O}" stroke-width="2.2"/><circle cx="21.6" cy="18.8" r="1" fill="#8f6844"/><circle cx="26.2" cy="19.4" r="1" fill="#8f6844"/><circle cx="23.6" cy="22.8" r="1" fill="#8f6844"/>`;
+    return s;
+  }
+  if(f === 'icefish'){
+    return `<rect x="5" y="11" width="38" height="28" rx="8" fill="#dff0f8" stroke="${O}" stroke-width="2.4"/><g transform="translate(24 25) scale(.6) translate(-24 -24)"><path d="M31 24 L 43 14.5 Q 38.5 24 43 33.5 Z" fill="#f0b592" stroke="#b9855f" stroke-width="2.6" stroke-linejoin="round"/><path d="M6 24 C 10 12 25 12 32 24 C 25 36 10 36 6 24 Z" fill="#f0b592" stroke="#b9855f" stroke-width="2.6" stroke-linejoin="round"/><circle cx="15.5" cy="21.6" r="2.1" fill="#5c4334"/></g><path d="M11 18.5 q1 -2 3.6 -2.8 M10.4 24 q.8 -1.6 2 -2.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>`;
+  }
+  if(f === 'bamboo'){
+    return `<path d="M19 8 C 13 2.6 7 3 3.6 5.4 C 8 9.2 14 10.4 19 8 Z" fill="#8fb484" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M30 15 C 36 9 42 9 45 11 C 41 15 36 16.6 30 15 Z" fill="#8fb484" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><rect x="15" y="5" width="8.5" height="38" rx="3.4" fill="#a3c48f" stroke="${O}" stroke-width="2.4"/><rect x="26" y="12" width="7.5" height="31" rx="3.2" fill="#b6d2a2" stroke="${O}" stroke-width="2.4"/><path d="M15.5 17 h7.5 M15.5 29 h7.5 M15.5 38 h7.5 M26.5 23 h6.5 M26.5 34 h6.5" stroke="#7fa070" stroke-width="1.8"/><path d="M22 8 q2 -4 5 -5" fill="none" stroke="#8fb484" stroke-width="2" stroke-linecap="round"/>`;
+  }
+  /* carrot */
+  return `<path d="M24 14 C 32 14 36 22 32 32 C 29 39 26 43 24 44.5 C 22 43 19 39 16 32 C 12 22 16 14 24 14 Z" fill="#f2a56b" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M24 14 C 20 7 14 6.6 11 8.2 C 15 12 20 14 24 14 Z" fill="#9dbb8a" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M24 14 C 24 6 28 3.4 31 3.4 C 32 7.4 28 12 24 14 Z" fill="#9dbb8a" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M24 14 C 28 8.6 34 8.4 37 10.2 C 34 14 28 14.4 24 14 Z" fill="#9dbb8a" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M19 24.5 q5 2 10 0 M21.5 32 q2.6 1.4 5.4 0" fill="none" stroke="#d98c54" stroke-width="2" stroke-linecap="round"/>`;
+}
+
+/* ---------- 소품 칩 아이콘 ---------- */
+function ribbonIconSvg(){
+  return `<svg viewBox="0 0 36 26" width="30" height="22" aria-hidden="true">${ribbonG(18, 13, 12, 0.8)}</svg>`;
+}
+function flowerIconSvg(){
+  return `<svg viewBox="0 0 34 24" width="30" height="21" aria-hidden="true">${flowerCrownG(17, 13, 12)}</svg>`;
+}
+
+/* ---------- 빈 화면에 살짝 엿보는 토끼 (메인 토끼와 100% 같은 animalSvg 그림!) ---------- */
+function peekRabbitHTML(size){
+  const s = size || 118;
+  const h = Math.round(s * 0.70);
+  return `<div class="peek" style="width:${s}px;height:${h}px" aria-hidden="true">
+      <div class="peekin" style="transform:translateY(${Math.round(s * 0.015)}px)">${animalSvg('rabbit', 'hungry', s)}</div>
+      <div class="peekbar"></div>
+    </div>`;
+}
+
+/* =========================================================
+   8) 데이터 불러오기 / 저장 (+ v1 → v2 안전 마이그레이션)
+   ========================================================= */
+function migrateKind(k){ if(k === 'hamster') return 'chick'; return ANIMALS[k] ? k : null; }
+function migrateTreat(kind, treat){
+  if(kind === 'chick' && (treat === '해바라기씨' || treat === '해바라기 씨')) return '옥수수';
+  return treat;
+}
+function sanitizeAnimals(list){
+  return (Array.isArray(list) ? list : []).filter(a => a && a.id).map(a => {
+    const k = migrateKind(a.kind); if(!k) return null;
+    return {
+      id:String(a.id), kind:k,
+      name:String(a.name || ANIMALS[k].name),
+      treat: migrateTreat(k, String(a.treat || ANIMALS[k].treat)),
+      accessory: accInfo(a.accessory).id,
+      createdAt: Number(a.createdAt) || Date.now()
+    };
+  }).filter(Boolean);
+}
+function sanitizeLogs(list){
+  return (Array.isArray(list) ? list : []).filter(l => l && l.animalId && l.date).map(l => {
+    const k = migrateKind(l.kind) || 'rabbit';
+    return {
+      id:String(l.id || uid()), animalId:String(l.animalId), kind:k,
+      subject:String(l.subject || ''), treat: migrateTreat(k, String(l.treat || '')),
+      lv: Math.max(1, Math.min(99, Number(l.lv) || 1)),
+      ts:Number(l.ts || l.lastFedAt) || Date.now(), date:String(l.date)
+    };
+  });
+}
+function sanitizeSettings(s){
+  s = s || {};
+  const photo = (typeof s.avatarPhoto === 'string' && s.avatarPhoto.indexOf('data:image/') === 0) ? s.avatarPhoto : '';
+  const avKind = s.avatarAnimal ? (migrateKind(s.avatarAnimal) || 'rabbit') : 'rabbit';
+  return {
+    nickname: String(s.nickname || '').slice(0, 16),
+    sound: s.sound !== false,
+    allDays: Array.isArray(s.allDays) ? s.allDays.filter(x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)) : [],
+    theme: THEMES[s.theme] ? s.theme : 'cream',
+    avatarPhoto: photo,
+    avatarAnimal: avKind
+  };
+}
+function loadAll(){
+  /* v2.1: 처음 설치(저장된 값 없음)여도 동물을 자동으로 만들지 않아요.
+     저장된 동물이 있으면(v1·v2 기록, 백업 복원) 그대로 불러와 이어서 써요. */
+  animals = sanitizeAnimals(storage.get(KEYS.animals, null));
+  logs = sanitizeLogs(storage.get(KEYS.logs, []));
+  settings = sanitizeSettings(storage.get(KEYS.settings, {}) || {});
+  saveAnimals(); saveLogs(); saveSettings();
+}
+function saveAnimals(){ storage.set(KEYS.animals, animals); }
+function saveLogs(){ storage.set(KEYS.logs, logs); }
+function saveSettings(){ storage.set(KEYS.settings, settings); }
+
+/* =========================================================
+   9) 효과음 (Web Audio · 조용한 기본음)
+   ========================================================= */
+let audioCtx = null;
+function chimeCtx(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  if(!audioCtx) audioCtx = new AC();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playChime(kind){
+  if(!settings.sound) return;
+  try{
+    const ctx = chimeCtx(); if(!ctx) return;
+    const now = ctx.currentTime;
+    let notes;
+    if(kind === 'level') notes = [[523.25, 0], [659.25, 0.09], [783.99, 0.18], [1046.5, 0.28]];
+    else if(kind === 'clear') notes = [[659.25, 0], [783.99, 0.1], [987.77, 0.2], [1318.5, 0.3]];
+    else notes = [[659.25, 0], [880, 0.07]];
+    notes.forEach(([f, t]) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now + t);
+      g.gain.exponentialRampToValueAtTime(0.09, now + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + t + 0.32);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now + t); o.stop(now + t + 0.36);
+    });
+  }catch(e){ /* 조용히 무시 */ }
+}
+function playBoop(){
+  if(!settings.sound) return;
+  try{
+    const ctx = chimeCtx(); if(!ctx) return;
+    const now = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(520, now);
+    o.frequency.exponentialRampToValueAtTime(780, now + 0.07);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.07, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now); o.stop(now + 0.18);
+  }catch(e){ /* 조용히 무시 */ }
+}
+
+/* =========================================================
+   10) 헤더 / 렌더
+   ========================================================= */
+function avatarInner(size){
+  if(settings.avatarPhoto) return `<img class="avatarimg" src="${settings.avatarPhoto}" alt="내 사진">`;
+  const k = ANIMALS[settings.avatarAnimal] ? settings.avatarAnimal : 'rabbit';
+  return animalSvg(k, 'happy', size || 42);
+}
+function renderHeader(){
+  const ms = document.getElementById('mascot');
+  if(ms){
+    ms.innerHTML = avatarInner(42);
+    ms.classList.toggle('photo', !!settings.avatarPhoto);
+  }
+  const sub = document.getElementById('brandSub');
+  if(!sub) return;
+  if(settings.nickname){
+    sub.innerHTML = `<button type="button" class="nickpill" onclick="showNickEdit()" title="닉네임 바꾸기">${esc(settings.nickname)}</button>`;
+  } else {
+    sub.innerHTML = `<span class="tagline">냠냠 오늘의 공부 친구</span>`;
+  }
+}
+function go(tab){
+  state.tab = tab;
+  render();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function render(){
+  renderHeader();
+  const view = document.getElementById('view');
+  view.innerHTML = state.tab === 'home' ? homeHTML() : weekTabHTML();
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === state.tab));
+}
+
+/* ---------- 홈: 진행 카드 + 동물 그리드 ---------- */
+function weekStripHTML(){
+  const today = todayStr();
+  const days = weekDates(today);
+  const labels = ['월','화','수','목','금','토','일'];
+  return days.map((ds, i) => {
+    const has = logs.some(l => l.date === ds);
+    const clear = has && dayIsClear(ds);
+    const isToday = ds === today;
+    const future = ds > today;
+    const cls = ['wday']; if(isToday) cls.push('today'); if(has) cls.push('stamped'); if(clear) cls.push('clear'); if(future) cls.push('future');
+    let stamp;
+    if(clear) stamp = crownIcon('#d49b3e', '#b9832f');
+    else if(has) stamp = pawSvg('currentColor');
+    else stamp = `<span style="width:6px;height:6px;border-radius:50%;background:#d9cdbd;display:block"></span>`;
+    return `<div class="${cls.join(' ')}"><span class="wlabel">${labels[i]}</span><span class="wstamp">${stamp}</span></div>`;
+  }).join('');
+}
+function progressCardHTML(){
+  if(animals.length === 0) return ''; /* v2.1: 동물이 없을 땐 '오늘 0/0마리' 카드를 그리지 않아요 */
+  const totalAnimals = animals.length;
+  const fedCount = animals.filter(a => todayFeedsOf(a.id) > 0).length;
+  const allDone = totalAnimals > 0 && fedCount === totalAnimals;
+  const pct = totalAnimals ? Math.round(fedCount / totalAnimals * 100) : 0;
+  const st = streakInfo();
+  const nextAcc = ACCESSORIES.find(a => a.days > 0 && st.best < a.days);
+  const nextText = nextAcc ? `다음 ${nextAcc.name}까지 ${nextAcc.days - st.best}일` : '소품을 모두 모았어요!';
+  const streakTxt = st.current > 0 ? `연속 ${st.current}일째!` : '오늘부터 시작!';
+  const stars = starCount();
+  return `<section class="pcard ${allDone ? 'done' : ''}" aria-label="오늘의 공부 진행">
+    <div class="pc-top">
+      <span class="pc-label">오늘의 공부</span>
+      <button type="button" class="pc-star" id="starPill" onclick="openThemesFromHome()" aria-label="모은 별 ${stars}개, 배경 테마 고르기" title="배경 테마 고르기">${starSvg(14)} 모은 별 <b>${stars}</b>개</button>
+    </div>
+    <div class="pc-main">오늘 <b>${fedCount}</b> / ${totalAnimals}마리 밥 줬어요!</div>
+    <div class="pc-bar"><i style="width:${pct}%"></i></div>
+    <div class="weekstrip" aria-label="이번 주 도장판">${weekStripHTML()}</div>
+    <div class="pc-foot">
+      <span class="streakpill ${st.current > 0 ? '' : 'zero'}">${sparkSvg(st.current > 0 ? 'var(--accent-deep)' : 'var(--muted)', 14)} ${streakTxt}</span>
+      <span class="pc-next">${nextText}</span>
+    </div>
+    ${allDone ? `<div class="pc-done">${crownIcon('#d49b3e', '#b9832f')} 오늘 공부 미션 올클리어! 👑</div>` : ''}
+  </section>`;
+}
+function cardHTML(a){
+  const fedToday = todayFeedsOf(a.id) > 0;
+  const mood = moodOf(a.id);
+  const fi = levelInfo(feedsOf(a.id));
+  return `<article class="acard ${fedToday ? 'fed' : ''}" data-id="${esc(a.id)}" data-kind="${a.kind}">
+    <button type="button" class="acardmain" onclick="openFeed('${esc(a.id)}')" aria-label="${esc(a.name)} 친구 보기">
+      <span class="lvchip">Lv.${fi.lv}</span>
+      <span class="animalwrap">
+        <span class="animal" data-role="animal">${animalSvg(a.kind, mood, 96, a.accessory)}</span>
+        <span class="fx" data-role="fx"></span>
+      </span>
+      <span class="speech ${mood}" data-role="speech">${MOOD_CARD_TEXT[mood]}</span>
+      <span class="subj">${esc(a.name)}</span>
+      <span class="lvline">Lv.${fi.lv} ${fi.title}</span>
+      <span class="xpbar"><i style="width:${fi.pct}%"></i></span>
+    </button>
+    <button type="button" class="feedbtn ${fedToday ? 'again' : ''}" onclick="feedAnimal('${esc(a.id)}')">${fedToday ? '또 줄래요? (1회 완료)' : '완료! 먹이 주기'}</button>
+  </article>`;
+}
+function homeHTML(){
+  if(animals.length === 0) return emptyHomeHTML();
+  return `${progressCardHTML()}<div class="grid">${animals.map(cardHTML).join('')}</div>`;
+}
+/* v2.1: 동물이 0마리일 때의 홈 빈 화면 */
+function emptyHomeHTML(){
+  return `<section class="emptystate hero home" aria-label="아직 등록된 동물이 없어요">
+      <div class="emptyart">${peekRabbitHTML(140)}</div>
+      <div class="emptyhead">아직 등록된 동물이 없어요</div>
+      <div class="emptylead">우리만의 공부 친구를 골라 볼까요?</div>
+      <button type="button" class="primary emptycta" id="firstAnimalBtn" onclick="openAddFirstAnimal()">＋ 첫 동물 친구 추가하기</button>
+      <div class="emptyhint">공부한 과목마다 동물 친구를 한 마리씩 짝지어 주세요.</div>
+    </section>`;
+}
+/* v2.1: 빈 화면에서 바로 첫 동물 추가 폼으로 */
+function openAddFirstAnimal(){ state.addFromEmpty = true; showAnimalEdit(-1); }
+
+/* ---------- 주간 기록 탭 ---------- */
+function weekRangeLabel(days){
+  const a = days[0].split('-').map(Number), b = days[6].split('-').map(Number);
+  return `${a[1]}월 ${a[2]}일 ~ ${b[1]}월 ${b[2]}일`;
+}
+function moveWeek(delta){
+  const today = todayStr();
+  const curMon = weekDates(today)[0];
+  const next = addDaysStr(state.weekSel, delta * 7);
+  if(delta > 0 && weekDates(next)[0] > curMon) return;
+  state.weekSel = next;
+  render();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function selectWeekDay(ds){ state.weekSel = ds; render(); }
+function wtileHTML(ds, label, today){
+  const has = logs.some(l => l.date === ds);
+  const clear = has && dayIsClear(ds);
+  const isToday = ds === today;
+  const future = ds > today;
+  const sel = ds === state.weekSel;
+  const cls = ['wtile']; if(isToday) cls.push('today'); if(has) cls.push('stamped'); if(clear) cls.push('clear'); if(future) cls.push('future'); if(sel) cls.push('sel');
+  let mark;
+  if(clear) mark = crownIcon('#c9922f', '#b0781f');
+  else if(has) mark = pawSvg('currentColor');
+  else mark = `<span class="wdot"></span>`;
+  const p = ds.split('-').map(Number);
+  return `<button type="button" class="${cls.join(' ')}" data-date="${ds}" onclick="selectWeekDay('${ds}')" aria-label="${p[1]}월 ${p[2]}일 ${label}요일${has ? ' 기록 있음' : ''}" aria-pressed="${sel}">
+    <span class="wdow">${label}</span><span class="wnum">${p[2]}</span><span class="wmark">${mark}</span>
+  </button>`;
+}
+function weekTabHTML(){
+  /* v2.1: 동물도 기록도 하나도 없을 때는 깔끔한 빈 화면만 보여 줘요.
+     (지난 기록이 남아 있으면 동물을 다 지웠어도 주간 기록은 그대로 보여 줘요.) */
+  if(animals.length === 0 && logs.length === 0){
+    return `<section class="emptystate hero weekempty" aria-label="아직 등록된 동물이 없어요">
+      <div class="emptyart">${peekRabbitHTML(132)}</div>
+      <div class="emptyhead">아직 등록된 동물이 없어요</div>
+      <div class="emptylead">첫 동물 친구를 추가하면<small>먹이 준 날마다 이곳에 도장이 차곡차곡 모여요.</small></div>
+      <button type="button" class="secondary emptycta2" id="firstAnimalBtnWeek" onclick="openAddFirstAnimal()">＋ 첫 동물 친구 추가하기</button>
+    </section>`;
+  }
+  const today = todayStr();
+  const days = weekDates(state.weekSel);
+  const labels = ['월','화','수','목','금','토','일'];
+  const curMon = weekDates(today)[0];
+  const canNext = days[0] < curMon;
+  const tiles = days.map((ds, i) => wtileHTML(ds, labels[i], today)).join('');
+  return `<div class="weeknav">
+      <button type="button" class="navbtn" id="weekPrev" onclick="moveWeek(-1)" aria-label="이전 주">‹</button>
+      <div class="weekrange">${weekRangeLabel(days)}</div>
+      <button type="button" class="navbtn" id="weekNext" onclick="moveWeek(1)" aria-label="다음 주" ${canNext ? '' : 'disabled'}>›</button>
+    </div>
+    <section class="panel weekcard">
+      <div class="weekstrip7" aria-label="이번 주 도장">${tiles}</div>
+    </section>
+    ${weekDayCardHTML(state.weekSel)}
+    ${weekSummaryHTML(days)}`;
+}
+function weekDayCardHTML(ds){
+  const p = ds.split('-').map(Number);
+  const dow = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+  const title = `${p[1]}월 ${p[2]}일 (${DOW_KO[dow]})`;
+  const list = logs.filter(l => l.date === ds).sort((a, b) => a.ts - b.ts);
+  if(!list.length){
+    const noFriends = animals.length === 0;
+    return `<section class="panel daycard emptyday">
+      ${peekRabbitHTML(118)}
+      <div class="emptytitle">${noFriends ? '이 날은 기록이 없어요' : '아직 먹이를 안 줬어요!'}</div>
+      <div class="emptysub">${noFriends ? '먹이를 준 날에는 도장이 찍혀요.' : '이 날은 동물 친구들이 배고파했어요.'}</div>
+    </section>`;
+  }
+  const rows = list.map(l => {
+    const a = animals.find(x => x.id === l.animalId);
+    const kind = a ? a.kind : (ANIMALS[l.kind] ? l.kind : 'rabbit');
+    const name = a ? a.name : (l.subject || ANIMALS[kind].name);
+    const lv = l.lv || 1;
+    const tname = treatNameFromBase(kind, l.treat || (a ? a.treat : ANIMALS[kind].treat), lv);
+    return `<div class="frow" data-log-id="${esc(l.id)}">
+      <span class="fmini">${animalSvg(kind, 'happy', 34, a ? a.accessory : 'none')}</span>
+      <span class="ftext"><b>${esc(name)}</b><small>${foodSvg(kind, 15, lv)} ${esc(tname)} 먹었어요</small></span>
+      <span class="ftime">${kstTimeLabel(l.ts)}</span>
+    </div>`;
+  }).join('');
+  return `<section class="panel daycard">
+    <div class="dayhead"><b>${title}</b><span>먹이 ${list.length}번</span></div>
+    ${rows}
+  </section>`;
+}
+function weekSummaryHTML(days){
+  const set = new Set(days);
+  const wl = logs.filter(l => set.has(l.date));
+  const map = new Map();
+  wl.forEach(l => map.set(l.animalId, (map.get(l.animalId) || 0) + 1));
+  const rows = [];
+  const seen = new Set();
+  animals.forEach(a => { seen.add(a.id); rows.push({ id:a.id, kind:a.kind, name:a.name, count:map.get(a.id) || 0, accessory:a.accessory }); });
+  wl.forEach(l => {
+    if(seen.has(l.animalId)) return;
+    seen.add(l.animalId);
+    const kind = ANIMALS[l.kind] ? l.kind : 'rabbit';
+    rows.push({ id:l.animalId, kind, name:l.subject || ANIMALS[kind].name, count:map.get(l.animalId) || 0, accessory:'none' });
+  });
+  const max = Math.max(1, ...rows.map(r => r.count));
+  const rowsHTML = rows.map(r => `<div class="sumrow" data-sum-id="${esc(r.id)}">
+      <span class="fmini">${animalSvg(r.kind, r.count > 0 ? 'happy' : 'hungry', 30, r.accessory)}</span>
+      <span class="sname">${esc(r.name)}</span>
+      <span class="strack"><i style="width:${r.count ? Math.max(10, Math.round(r.count / max * 100)) : 0}%"></i></span>
+      <span class="scnt">${r.count}번</span>
+    </div>`).join('');
+  return `<section class="panel sumcard">
+    <div class="sumhead"><span class="sectiontitle">이번 주 과목별 응원 요약</span><span class="sumtotal">이번 주 먹이 ${wl.length}번</span></div>
+    ${wl.length ? rowsHTML : `<div class="emptysum">이번 주에는 아직 기록이 없어요.</div>`}
+  </section>`;
+}
+
+/* =========================================================
+   11) 먹이 주기 · 되돌리기
+   ========================================================= */
+function addFeed(a){
+  const ts = Date.now();
+  const today = kstDateStr(ts);
+  const stBefore = streakInfo();
+  const total = feedsOf(a.id) + 1;
+  const lv = Math.floor(total / 3) + 1;
+  const log = { id:uid(), animalId:a.id, kind:a.kind, subject:a.name, treat:a.treat, lv, ts, lastFedAt:ts, date:today };
+  logs.push(log);
+  saveLogs();
+  const leveled = total % 3 === 0;
+  let allClear = false;
+  if(animals.length > 0 && animals.every(x => x.id === a.id || logs.some(l => l.animalId === x.id && l.date === today))){
+    if(!settings.allDays.includes(today)){
+      settings.allDays.push(today);
+      saveSettings();
+      allClear = true;
+    }
+  }
+  const stAfter = streakInfo();
+  const newAcc = ACCESSORIES.filter(x => x.days > 0 && stBefore.best < x.days && stAfter.best >= x.days).map(x => x.name);
+  playChime(leveled ? 'level' : (allClear ? 'clear' : 'pop'));
+  return { log, total, lv, leveled, allClear, newAcc };
+}
+function burstFx(fx, n){
+  if(!fx) return;
+  const glyphs = ['♥', '✦', '★', '✿', '♥', '♡'];
+  const cols = ['#f0909c', '#f1c16d', '#e8a87d', '#f5a8c6', '#9fc29f', '#c9b3e6'];
+  for(let i = 0; i < n; i++){
+    const s = document.createElement('span');
+    s.className = 'pt';
+    s.textContent = glyphs[i % glyphs.length];
+    const dx = (Math.random() * 2 - 1) * 46;
+    s.style.setProperty('--dx', dx.toFixed(0) + 'px');
+    s.style.left = (50 + (Math.random() * 30 - 15)) + '%';
+    s.style.top = (42 + Math.random() * 16) + '%';
+    s.style.color = cols[i % cols.length];
+    s.style.fontSize = (12 + Math.random() * 9) + 'px';
+    s.style.animationDelay = (i * 38) + 'ms';
+    fx.appendChild(s);
+    setTimeout(() => s.remove(), 1600);
+  }
+}
+function feedAnimal(id){
+  const a = animals.find(x => x.id === id);
+  if(!a) return;
+  const moodBefore = moodOf(a.id);
+  const res = addFeed(a);
+  const recovery = moodBefore === 'starving' ? '냐미! 볼살 살아났어요! 💖' : (moodBefore === 'hungry' ? '고마워! 최고야! 💕' : '');
+  render();
+  const card = document.querySelector(`.acard[data-id="${CSS.escape(id)}"]`);
+  if(card){
+    const aw = card.querySelector('[data-role="animal"]');
+    const fx = card.querySelector('[data-role="fx"]');
+    const sp = card.querySelector('[data-role="speech"]');
+    if(sp){
+      sp.className = 'speech happy';
+      sp.textContent = recovery || MOOD_CARD_TEXT.happy;
+    }
+    if(aw){
+      aw.innerHTML = animalSvg(a.kind, 'eat', 96, a.accessory);
+      aw.classList.add('eating');
+      setTimeout(() => {
+        aw.classList.remove('eating');
+        aw.innerHTML = animalSvg(a.kind, 'happy', 96, a.accessory);
+        aw.classList.add(moodBefore === 'happy' ? 'bouncein' : 'recovered');
+      }, 640);
+    }
+    if(fx){ burstFx(fx, 8); const pop = document.createElement('span'); pop.className = 'xppop card'; pop.textContent = '+10 XP'; fx.appendChild(pop); setTimeout(() => pop.remove(), 1200); }
+  }
+  celebrateLater(res, a, 900);
+}
+function celebrateLater(res, a, delay){
+  setTimeout(() => {
+    if(res.leveled) queueOverlay({ type:'level', animalId:a.id });
+    if(res.allClear) queueOverlay({ type:'clear' });
+    if(res.newAcc.length) setTimeout(() => toast(`새 소품이 열렸어요: ${res.newAcc.join(', ')}`), 500);
+  }, delay == null ? 900 : delay);
+}
+function undoToday(){
+  const id = state.sheetId;
+  if(!id) return;
+  const today = todayStr();
+  for(let i = logs.length - 1; i >= 0; i--){
+    if(logs[i].animalId === id && logs[i].date === today){
+      logs.splice(i, 1);
+      saveLogs();
+      const stillAll = animals.length > 0 && animals.every(x => logs.some(l => l.animalId === x.id && l.date === today));
+      if(!stillAll && settings.allDays.includes(today)){ settings.allDays = settings.allDays.filter(d => d !== today); saveSettings(); }
+      render();
+      renderFeedSheet();
+      toast('방금 준 먹이를 되돌렸어요.');
+      return;
+    }
+  }
+  toast('오늘 준 기록이 없어요.', 'warn');
+}
+
+/* =========================================================
+   12) 동물 상세 / 먹이 주기 시트 (+ 볼 '톡!' 쓰다듬기)
+   ========================================================= */
+function openModal(){ document.getElementById('modal').className = 'modal'; }
+function hideModal(){ const m = document.getElementById('modal'); m.className = 'hidden'; m.innerHTML = ''; state.sheetId = null; state.addFromEmpty = false; }
+function bindModalBg(){ const m = document.getElementById('modal'); m.onclick = (e) => { if(e.target === m) hideModal(); }; }
+
+function openFeed(id){
+  const a = animals.find(x => x.id === id);
+  if(!a) return;
+  state.sheetId = id;
+  petIdx = 0;
+  openModal();
+  renderFeedSheet();
+}
+function closeFeed(){ hideModal(); }
+function accessoryChipHTML(acc, unlocked, current){
+  const sel = acc.id === current;
+  const locked = acc.days > 0 && !unlocked.includes(acc.id);
+  let ico;
+  if(acc.id === 'none') ico = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="#cdbfae" stroke-width="2" stroke-dasharray="2.6 3.2" stroke-linecap="round"/><path d="M8.6 15.4l6.8-6.8" stroke="#cdbfae" stroke-width="2" stroke-linecap="round"/></svg>`;
+  else if(acc.id === 'ribbon') ico = ribbonIconSvg();
+  else if(acc.id === 'flower') ico = flowerIconSvg();
+  else ico = `<svg viewBox="0 0 32 26" width="26" height="22" aria-hidden="true"><g transform="translate(16 18) scale(.72)">${crownG(0, 0)}</g></svg>`;
+  const req = locked ? `${lockSvg(9)}<span>${acc.days}일 연속 모으면 열려요!</span>` : (sel ? '착용 중' : '열렸어요!');
+  return `<button type="button" class="axchip ${sel ? 'sel' : ''} ${locked ? 'locked' : ''}" onclick="pickAccessory('${acc.id}')" aria-pressed="${sel}" data-acc="${acc.id}" aria-label="${acc.name} ${locked ? acc.days + '일 연속 모으면 열려요' : (sel ? '착용 중' : '열렸어요')}">
+      <span class="axico">${ico}</span>
+      <span class="axname">${acc.name}</span>
+      <span class="axreq">${req}</span>
+    </button>`;
+}
+function renderFeedSheet(moodOverride, bubbleOverride){
+  const a = animals.find(x => x.id === state.sheetId);
+  if(!a){ hideModal(); return; }
+  const fed = todayFeedsOf(a.id) > 0;
+  const fi = levelInfo(feedsOf(a.id));
+  const mood = moodOverride || moodOf(a.id);
+  const bubble = bubbleOverride || (mood === 'hungry' ? '배고파요… 오늘 공부하고 밥 주세요!' : mood === 'starving' ? MOOD_TEXT.starving : (mood === 'eat' ? '냠냠! 맛있어~' : MOOD_TEXT.happy));
+  const canUndo = !!lastTodayLog(a.id);
+  const unlocked = unlockedAcc();
+  const st = streakInfo();
+  const tier = treatTier(fi.lv);
+  const badge = tierBadgeText(a.kind, fi.lv);
+  document.getElementById('modal').innerHTML = `<div class="sheet feedsheet" role="dialog" aria-modal="true" aria-label="${esc(a.name)} 친구" data-animal-id="${esc(a.id)}" data-mood="${mood}">
+    <div class="sheethead feedhead"><span>${esc(a.name)}</span><button type="button" class="close" onclick="closeFeed()" aria-label="닫기">×</button></div>
+    <div class="scene">
+      <div class="bubble ${mood}">${bubble}</div>
+      <div class="stage" id="petStage" role="button" tabindex="0" aria-label="${esc(a.name)} 친구 쓰다듬기" onclick="petAnimal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();petAnimal();}">
+        <div class="animal" id="stageAnimal">${animalSvg(a.kind, mood, 176, a.accessory)}</div>
+        <div class="fxlayer" id="fxLayer"></div>
+      </div>
+      <div class="pethint">친구를 톡! 눌러 보세요 💕</div>
+    </div>
+    <div class="levelline"><span class="lvbadge2">Lv.${fi.lv} ${fi.title}</span><span class="lvnext">다음 레벨까지 ${fi.need - fi.into}번 남았어요</span></div>
+    <div class="xpbar"><i style="width:${fi.pct}%"></i></div>
+    <div class="metarow">${foodSvg(a.kind, 22, fi.lv)}<span>좋아하는 간식 <b>${esc(treatName(a, fi.lv))}</b></span>${badge ? `<span class="tierbadge t${tier}">${badge}</span>` : ''}<span class="dot">·</span><span>지금까지 <b>${feedsOf(a.id)}번</b> 먹었어요</span></div>
+    <div class="axpick">
+      <div class="axhead"><b>${heartSvg(13)} 꾸미기 소품</b><span>연속 ${st.best}일 · ${unlocked.length}개 열림</span></div>
+      <div class="axgrid">${ACCESSORIES.map(x => accessoryChipHTML(x, unlocked, a.accessory || 'none')).join('')}</div>
+    </div>
+    <button type="button" class="feedbtn big ${fed ? 'again' : ''}" id="feedBigBtn" onclick="feedFromSheet()">${fed ? '또 줄래요? (1회 완료)' : '완료! 먹이 주기'}</button>
+    ${canUndo ? `<button type="button" class="undo" onclick="undoToday()">오늘 마지막 기록 되돌리기</button>` : `<div class="undospace"></div>`}
+  </div>`;
+  bindModalBg();
+}
+const PET_LINES = {
+  happy: ['간지러워요 헤헤~', '쓰담쓰담 최고예요!', '오늘도 응원할게!'],
+  hungry: ['볼 만지면 배 더 고파요!', '쓰담쓰담 고마워요… 밥도 주세요!', '배고파요…'],
+  starving: ['다크서클 사라지는 중… 밥 주세요!', '꼬르륵… 볼살 좀 돌려주세요!', '쓰담쓰담도 좋지만 밥이 최고예요!'],
+  eat: ['냠냠! 맛있어~']
+};
+function petAnimal(){
+  const a = animals.find(x => x.id === state.sheetId);
+  if(!a) return;
+  const mood = moodOf(a.id);
+  const lines = PET_LINES[mood] || PET_LINES.happy;
+  const bubble = document.querySelector('#modal .bubble');
+  const cur = bubble ? bubble.textContent.trim() : '';
+  let line = lines[petIdx % lines.length];
+  if(line === cur){ petIdx++; line = lines[petIdx % lines.length]; }
+  petIdx++;
+  if(bubble){ bubble.className = 'bubble ' + mood; bubble.textContent = line; }
+  const stage = document.getElementById('stageAnimal');
+  if(stage){
+    stage.classList.remove('squishing'); void stage.offsetWidth; stage.classList.add('squishing');
+    setTimeout(() => { const el = document.getElementById('stageAnimal'); if(el) el.classList.remove('squishing'); }, 520);
+  }
+  const fx = document.getElementById('fxLayer');
+  if(fx){
+    const hearts = 3 + Math.floor(Math.random() * 2);
+    for(let i = 0; i < hearts; i++){
+      const h = document.createElement('span');
+      h.className = 'petheart';
+      h.textContent = i % 2 ? '♡' : '♥';
+      h.style.left = (34 + Math.random() * 32) + '%';
+      h.style.top = (30 + Math.random() * 22) + '%';
+      h.style.color = i % 2 ? '#f6a6b5' : '#f28fa5';
+      h.style.animationDelay = (i * 70) + 'ms';
+      h.style.fontSize = (12 + Math.random() * 8) + 'px';
+      h.style.setProperty('--dx', ((Math.random() * 2 - 1) * 34).toFixed(0) + 'px');
+      fx.appendChild(h);
+      setTimeout(() => h.remove(), 1350);
+    }
+  }
+  playBoop();
+}
+function pickAccessory(accId){
+  const a = animals.find(x => x.id === state.sheetId);
+  if(!a) return;
+  const info = accInfo(accId);
+  const st = streakInfo();
+  if(accId !== 'none' && st.best < info.days){
+    toast(`${info.name} 소품은 ${info.days}일 연속 모으면 열려요!`, 'warn');
+    return;
+  }
+  a.accessory = accId;
+  saveAnimals();
+  render();
+  renderFeedSheet();
+  toast(accId === 'none' ? `${a.name} 친구가 소품을 벗었어요.` : `${a.name} 친구가 ${info.obj} 했어요!`);
+}
+function feedFromSheet(){
+  const a = animals.find(x => x.id === state.sheetId);
+  if(!a) return;
+  const moodBefore = moodOf(a.id);
+  const res = addFeed(a);
+  const recovery = moodBefore === 'starving' ? '냐미! 볼살 살아났어요! 💖' : (moodBefore === 'hungry' ? '고마워! 최고야! 💕' : '');
+  render();
+  const stage = document.getElementById('stageAnimal');
+  const fx = document.getElementById('fxLayer');
+  const bubble = document.querySelector('#modal .bubble');
+  if(bubble){ bubble.className = 'bubble eat'; bubble.textContent = '냠냠! 맛있어~'; }
+  if(stage){
+    stage.innerHTML = animalSvg(a.kind, 'eat', 176, a.accessory);
+    stage.classList.add('eating');
+    setTimeout(() => {
+      const stEl = document.getElementById('stageAnimal');
+      if(!stEl) return;
+      stEl.classList.remove('eating');
+      stEl.innerHTML = animalSvg(a.kind, 'happy', 176, a.accessory);
+      stEl.classList.add(moodBefore === 'happy' ? 'bouncein' : 'recovered');
+      const b2 = document.querySelector('#modal .bubble');
+      if(b2){ b2.className = 'bubble happy'; b2.textContent = recovery || MOOD_TEXT.happy; }
+    }, 640);
+  }
+  if(fx){
+    const food = document.createElement('span'); food.className = 'foodfly'; food.innerHTML = foodSvg(a.kind, 34, res.lv);
+    fx.appendChild(food); setTimeout(() => food.remove(), 700);
+    setTimeout(() => burstFx(fx, 11), 180);
+    const pop = document.createElement('span'); pop.className = 'xppop'; pop.textContent = '+10 XP'; fx.appendChild(pop); setTimeout(() => pop.remove(), 1200);
+  }
+  setTimeout(() => { if(state.sheetId === a.id) renderFeedSheet('happy', recovery || null); }, 1420);
+  celebrateLater(res, a, 1000);
+}
+
+/* =========================================================
+   13) 축하 오버레이 (레벨업 · 올클리어)
+   ========================================================= */
+function queueOverlay(item){ overlayQueue.push(item); pumpOverlay(); }
+function pumpOverlay(){
+  if(overlayOpen) return;
+  const next = overlayQueue.shift();
+  if(!next) return;
+  overlayOpen = true;
+  if(next.type === 'level') renderLevelUp(next.animalId);
+  else renderAllClear();
+}
+function closeOverlay(){
+  const r = document.getElementById('celebrate');
+  r.innerHTML = '';
+  overlayOpen = false;
+  setTimeout(pumpOverlay, 200);
+}
+function confettiHTML(n){
+  const glyphs = ['♥', '✿', '✦', '★', '♡', '❀'];
+  const cols = ['#f6a6b5', '#f5cf7c', '#b9dcc0', '#cdbbe8', '#a9cbe8', '#f3b8c0'];
+  let s = '';
+  for(let i = 0; i < n; i++){
+    const x = Math.round(Math.random() * 96);
+    const dur = (1.8 + Math.random() * 1.4).toFixed(2);
+    const delay = (Math.random() * 1.6).toFixed(2);
+    const rot = Math.round(Math.random() * 360 - 180);
+    const size = (11 + Math.random() * 9).toFixed(0);
+    s += `<span class="cf" style="left:${x}%;color:${cols[i % cols.length]};font-size:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--rot:${rot}deg">${glyphs[i % glyphs.length]}</span>`;
+  }
+  return s;
+}
+function renderLevelUp(animalId){
+  const a = animals.find(x => x.id === animalId) || animals[0];
+  if(!a){ closeOverlay(); return; }
+  const fi = levelInfo(feedsOf(a.id));
+  const tier = treatTier(fi.lv);
+  const tline = tier >= 1 ? `<div class="celtreat">${foodSvg(a.kind, 26, fi.lv)}<span>새 간식: <b>${esc(treatName(a, fi.lv))}</b></span></div>` : '';
+  document.getElementById('celebrate').innerHTML = `<div class="cel" role="dialog" aria-modal="true" aria-label="레벨 업">
+    <div class="celcard">
+      <div class="celrays"></div>
+      ${confettiHTML(16)}
+      <div class="celbadge">${starSvg(12, '#e9927f')} LEVEL UP!</div>
+      <div class="celanima">${animalSvg(a.kind, 'happy', 148, a.accessory)}</div>
+      <div class="celtitle">Lv.${fi.lv} ${fi.title}</div>
+      <div class="celmsg">${esc(a.name)} 친구가 한 뼘 자랐어요!</div>
+      ${tline}
+      <button type="button" class="primary celbtn" onclick="closeOverlay()">신난다!</button>
+    </div>
+  </div>`;
+}
+function renderAllClear(){
+  if(animals.length === 0){ closeOverlay(); return; } /* v2.1: 동물이 없으면 올클리어 축포는 울리지 않아요 */
+  const row = animals.map(a => animalSvg(a.kind, 'happy', 66, a.accessory)).join('');
+  document.getElementById('celebrate').innerHTML = `<div class="cel" role="dialog" aria-modal="true" aria-label="오늘 올클리어">
+    <div class="celcard">
+      <div class="celrays"></div>
+      ${confettiHTML(24)}
+      <svg class="celcrown" viewBox="0 0 74 64" width="74" height="64" role="img" aria-label="황금 왕관" style="margin:0 auto 2px">${crownG(32.6, 57.5, 1.5)}</svg>
+      <div class="celrow celanima">${row}</div>
+      <div class="celtitle">오늘 올클리어!</div>
+      <div class="celmsg">최고야! 오늘 모든 친구가 배불러요 👑<br><span class="celbonus">${starSvg(13)} 별 보너스 +2개!</span></div>
+      <button type="button" class="primary celbtn" onclick="closeOverlay()">야호!</button>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   14) 토스트 · 확인 대화상자
+   ========================================================= */
+function toast(msg, kind){
+  const wrap = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = 'toast' + (kind ? ' ' + kind : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 280); }, 2400);
+}
+function askConfirm(o){
+  const d = document.getElementById('dialog');
+  d.innerHTML = `<div class="dialog" role="alertdialog" aria-modal="true">
+    <div class="dialogcard">
+      <div class="dialogtitle">${o.title}</div>
+      <div class="dialogmsg">${o.msg || ''}</div>
+      <div class="dialogbtns">
+        <button type="button" class="ghostbtn" onclick="closeDialog()">취소</button>
+        <button type="button" class="${o.danger ? 'dangerbtn' : 'okbtn'}" onclick="confirmYes()">${o.ok || '확인'}</button>
+      </div>
+    </div>
+  </div>`;
+  confirmCb = o.onOk || null;
+}
+function closeDialog(){ document.getElementById('dialog').innerHTML = ''; confirmCb = null; }
+function confirmYes(){ const cb = confirmCb; closeDialog(); if(cb) cb(); }
+
+/* =========================================================
+   15) 설정 · 닉네임 · 아이 프로필 · 배경 테마 · 동물 관리 · 백업/복원
+   ========================================================= */
+function showSettings(){
+  openModal();
+  const nick = settings.nickname || '';
+  const th = THEMES[settings.theme] || THEMES.cream;
+  const profTxt = settings.avatarPhoto ? '사진' : (ANIMALS[settings.avatarAnimal] || ANIMALS.rabbit).name;
+  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="설정">
+    <div class="sheethead">설정<button type="button" class="close" onclick="hideModal()" aria-label="닫기">×</button></div>
+    <div class="settingslist">
+      <div class="settingsline">
+        <span class="lbl">아이 이름 / 닉네임</span>
+        <span class="btnwrap">${nick ? `<span class="val on">${esc(nick)}</span>` : ''}<button type="button" class="secondary" onclick="showNickEdit()">바꾸기</button></span>
+      </div>
+      <div class="settingsline">
+        <span class="lbl">아이 프로필</span>
+        <span class="btnwrap"><span class="val">${esc(profTxt)}</span><button type="button" class="secondary" onclick="openProfileFromSettings()">바꾸기</button></span>
+      </div>
+      <div class="settingsline">
+        <span class="lbl">배경 테마</span>
+        <span class="btnwrap"><span class="val">${th.name}</span><button type="button" class="secondary" onclick="openThemesFromSettings()">바꾸기</button></span>
+      </div>
+      <div class="settingsline">
+        <span class="lbl">동물 · 과목 관리</span>
+        <span class="btnwrap"><span class="val">${animals.length ? animals.length + '마리' : '아직 없어요'}</span><button type="button" class="secondary" onclick="showAnimalManager()">관리하기</button></span>
+      </div>
+      <div class="settingsline">
+        <span class="lbl">효과음</span>
+        <button type="button" class="switch ${settings.sound ? 'on' : ''}" role="switch" aria-checked="${settings.sound ? 'true' : 'false'}" aria-label="효과음" onclick="toggleSound(this)"></button>
+      </div>
+      <div class="settingsline">
+        <span class="lbl">지금까지 먹이</span>
+        <span class="val" id="totalFeedsVal">${logs.length}번</span>
+      </div>
+      <div class="settingsline">
+        <span class="lbl">데이터 백업</span>
+        <button type="button" class="secondary" onclick="backup()">JSON 저장</button>
+      </div>
+      <div class="settingsline">
+        <span class="lbl">데이터 복원</span>
+        <label class="secondary" style="cursor:pointer">파일 선택<input id="restoreFile" type="file" accept="application/json,.json" hidden onchange="restore(event)"></label>
+      </div>
+      <div class="settingsline">
+        <span class="lbl">저장 위치</span>
+        <span class="val">이 기기 브라우저</span>
+      </div>
+    </div>
+    <p class="note">기록은 이 아이폰의 브라우저 안에만 저장돼요. 다른 기기로 옮기거나 홈 화면 아이콘을 지우기 전에는 꼭 [데이터 백업]으로 파일을 저장해 주세요.</p>
+  </div>`;
+  bindModalBg();
+}
+function toggleSound(btn){
+  settings.sound = !settings.sound;
+  saveSettings();
+  btn.classList.toggle('on', settings.sound);
+  btn.setAttribute('aria-checked', settings.sound ? 'true' : 'false');
+  if(settings.sound) playChime('pop');
+}
+function showNickEdit(){
+  openModal();
+  const cur = settings.nickname || '';
+  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="아이 이름">
+    <div class="sheethead">아이 이름 / 닉네임<button type="button" class="close" onclick="showSettings()" aria-label="뒤로">×</button></div>
+    <p class="note" style="margin:2px 0 4px">맨 위에 보여 줄 별명이에요. 비워 두면 보이지 않아요. 예: 첫째 · 우리집</p>
+    <div class="field"><label for="nickInput">이름 / 닉네임</label><input id="nickInput" type="text" maxlength="16" placeholder="예: 첫째 · 우리집" value="${esc(cur)}"></div>
+    <button type="button" class="primary" onclick="saveNick()">저장하기</button>
+    ${cur ? `<button type="button" class="textbtn" onclick="clearNick()">닉네임 지우기</button>` : ''}
+  </div>`;
+  bindModalBg();
+  setTimeout(() => { const i = document.getElementById('nickInput'); if(i) i.focus(); }, 60);
+}
+function saveNick(){
+  const el = document.getElementById('nickInput');
+  const v = (el ? el.value : '').trim().slice(0, 16);
+  settings.nickname = v;
+  saveSettings();
+  hideModal();
+  render();
+  toast(v ? '닉네임을 저장했어요.' : '닉네임을 비웠어요.');
+}
+function clearNick(){
+  settings.nickname = '';
+  saveSettings();
+  hideModal();
+  render();
+  toast('닉네임을 비웠어요.');
+}
+
+/* ---------- 아이 프로필 (사진 / 최애 동물) ---------- */
+function openProfileFromHeader(){ state.profileFrom = 'home'; openModal(); renderProfile(); }
+function openProfileFromSettings(){ state.profileFrom = 'settings'; openModal(); renderProfile(); }
+function closeProfile(){ if(state.profileFrom === 'settings') showSettings(); else hideModal(); }
+function renderProfile(){
+  const id = settings.avatarAnimal;
+  const hasPhoto = !!settings.avatarPhoto;
+  const tiles = KINDS.map(k => `<button type="button" class="kindtile pfp ${id === k ? 'sel' : ''}" data-kind="${k}" onclick="pickAvatarAnimal('${k}')" aria-pressed="${id === k}">${animalSvg(k, 'happy', 46)}<span>${ANIMALS[k].name}</span></button>`).join('');
+  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="아이 프로필">
+    <div class="sheethead">아이 프로필<button type="button" class="close" onclick="closeProfile()" aria-label="닫기">×</button></div>
+    <div class="profbig" id="profBig">${avatarInner(84)}</div>
+    <div class="profname">${settings.nickname ? esc(settings.nickname) : '우리 아이'}</div>
+    <div class="profbts">
+      <label class="primary photolabel">${hasPhoto ? '다른 사진으로 바꾸기' : '내 사진 등록'}<input id="avatarFile" type="file" accept="image/*" hidden onchange="setAvatarPhoto(event)"></label>
+      ${hasPhoto ? `<button type="button" class="secondary photoreset" onclick="clearAvatarPhoto()">사진 지우기</button>` : ''}
+    </div>
+    <p class="note center" style="margin:8px 0 10px">사진을 넣으면 사진이 보이고, 최애 동물을 고르면 동물 친구가 맨 위 동그라미에 보여요.${hasPhoto ? ' 지금은 사진이 보여요.' : ''}</p>
+    <div class="field" style="margin-top:4px"><label>최애 동물 선택 (8종)</label>
+      <div class="kindgrid">${tiles}</div>
+    </div>
+  </div>`;
+  bindModalBg();
+}
+function pickAvatarAnimal(k){
+  if(!ANIMALS[k]) return;
+  settings.avatarAnimal = k;
+  settings.avatarPhoto = '';
+  saveSettings();
+  renderHeader(); renderProfile();
+  toast(`최애 동물을 ${ANIMALS[k].name} 친구로 골랐어요!`);
+}
+function setAvatarPhoto(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const S = 160;
+        const c = document.createElement('canvas'); c.width = S; c.height = S;
+        const ctx = c.getContext('2d');
+        const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        const side = Math.min(iw, ih);
+        const sx = (iw - side) / 2, sy = (ih - side) / 2;
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, S, S);
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, S, S);
+        const data = c.toDataURL('image/jpeg', 0.82);
+        settings.avatarPhoto = data;
+        saveSettings();
+        renderHeader(); renderProfile();
+        toast('사진을 넣었어요! 맨 위 동그라미를 봐요.');
+      }catch(e){ toast('이 사진은 넣을 수 없어요. 다른 사진으로 해보세요.', 'warn'); }
+    };
+    img.onerror = () => toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.', 'warn');
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+  try{ ev.target.value = ''; }catch(e){}
+}
+function clearAvatarPhoto(){
+  settings.avatarPhoto = '';
+  saveSettings();
+  renderHeader(); renderProfile();
+  toast('사진을 지웠어요. 최애 동물이 보여요.');
+}
+
+/* ---------- 배경 테마 ---------- */
+function openThemesFromHome(){ state.themeFrom = 'home'; openModal(); renderThemes(); }
+function openThemesFromSettings(){ state.themeFrom = 'settings'; openModal(); renderThemes(); }
+function closeThemes(){ if(state.themeFrom === 'settings') showSettings(); else hideModal(); }
+function renderThemes(){
+  const id = settings.theme;
+  const stars = starCount();
+  const cards = THEME_ORDER.map(tid => {
+    const t = THEMES[tid];
+    const unlocked = stars >= t.stars;
+    const isCur = tid === id;
+    const status = !unlocked ? `${lockSvg(11)}<span>별 ${t.stars}개 모으면 열려요!</span>` : (isCur ? '사용 중' : '열렸어요!');
+    return `<button type="button" class="themecard ${isCur ? 'cur' : ''} ${unlocked ? '' : 'locked'}" onclick="pickTheme('${tid}')" aria-pressed="${isCur}" data-theme-id="${tid}">
+        <span class="themepv" style="background:${t.bg}"><span class="tpaper" style="background:${t.paper}"><span class="taccent" style="background:${t.accent}"></span><span class="tink" style="background:${t.ink}"></span></span></span>
+        <span class="themeinfo">
+          <b>${t.name}</b>
+          <small>${t.sub}</small>
+          <span class="themestatus ${unlocked ? (isCur ? 'cur' : 'open') : 'locked'}">${status}</span>
+        </span>
+        ${isCur ? `<span class="themecheck">✓</span>` : ''}
+      </button>`;
+  }).join('');
+  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="배경 테마">
+    <div class="sheethead">배경 테마<button type="button" class="close" onclick="closeThemes()" aria-label="닫기">×</button></div>
+    <p class="note" style="margin:0 0 10px">모은 별 <b>${stars}</b>개 · 별은 줄어들지 않아요!<br>먹이 1번 = 별 1개 · 하루 올클리어 = 별 보너스 2개</p>
+    <div class="themelist">${cards}</div>
+  </div>`;
+  bindModalBg();
+}
+function pickTheme(tid){
+  const t = THEMES[tid];
+  if(!t) return;
+  if(starCount() < t.stars){ toast(`${t.name} 테마는 별 ${t.stars}개 모으면 열려요!`, 'warn'); return; }
+  if(settings.theme === tid){ toast(`지금 ${t.name} 테마를 쓰고 있어요.`); return; }
+  settings.theme = tid;
+  saveSettings();
+  applyTheme();
+  render(); renderThemes();
+  toast(`${t.name} 테마로 바꿨어요!`);
+}
+
+/* ---------- 동물 · 과목 관리 ---------- */
+function showAnimalManager(){
+  openModal();
+  const rows = animals.length ? animals.map((a, i) => {
+    const fi = levelInfo(feedsOf(a.id));
+    const mood = moodOf(a.id);
+    return `<div class="amrow" data-am-idx="${i}">
+      <span class="ammini">${animalSvg(a.kind, mood, 42, a.accessory)}</span>
+      <span class="amtext"><b>${esc(a.name)}</b><small>Lv.${fi.lv} ${fi.title} · ${esc(a.treat)}</small></span>
+      <button type="button" class="secondary" onclick="showAnimalEdit(${i})">수정</button>
+      <button type="button" class="delbtn" onclick="askDeleteAnimal(${i})">삭제</button>
+    </div>`;
+  }).join('') : `<div class="emptysmall">${peekRabbitHTML(96)}아직 등록된 동물이 없어요.</div>`;
+  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="동물 과목 관리">
+    <div class="sheethead">동물 · 과목 관리<button type="button" class="close" onclick="showSettings()" aria-label="뒤로">×</button></div>
+    <div class="amlist">${rows}</div>
+    <button type="button" class="primary addbtn" onclick="showAnimalEdit(-1)">＋ 동물 친구 추가</button>
+    <p class="note center">동물을 지워도 지난 주간 기록은 그대로 남아요.</p>
+  </div>`;
+  bindModalBg();
+}
+function backFromAdd(){
+  /* 빈 화면의 [+ 첫 동물 친구 추가하기]로 들어왔다가 그냥 닫으면 빈 화면으로 돌아가요 */
+  if(state.addFromEmpty && animals.length === 0){ hideModal(); render(); return; }
+  showAnimalManager();
+}
+function showAnimalEdit(idx){
+  const a = idx >= 0 ? animals[idx] : null;
+  editState = { idx, kind: a ? a.kind : 'rabbit' };
+  openModal();
+  const k = editState.kind;
+  const backFn = (state.addFromEmpty && idx < 0) ? 'backFromAdd()' : 'showAnimalManager()';
+  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="동물 친구 편집">
+    <div class="sheethead">${a ? '동물 친구 수정' : '동물 친구 추가'}<button type="button" class="close" onclick="${backFn}" aria-label="뒤로">×</button></div>
+    <div class="editpreview">
+      <div class="animal" id="editPreview">${animalSvg(k, 'happy', 126, a ? a.accessory : 'none')}</div>
+      <div class="editname" id="editKindName">${ANIMALS[k].name} · ${esc(ANIMALS[k].treat)}</div>
+    </div>
+    <div class="field"><label>어떤 동물 친구인가요?</label>
+      <div class="kindgrid">${KINDS.map(x => `<button type="button" class="kindtile ${x === k ? 'sel' : ''}" data-kind="${x}" onclick="pickKind('${x}')">${animalSvg(x, 'happy', 46)}<span>${ANIMALS[x].name}</span></button>`).join('')}</div>
+    </div>
+    <div class="field"><label for="anName">과목 / 문제집 이름</label><input id="anName" type="text" maxlength="18" placeholder="예: 수학 디딤돌" value="${esc(a ? a.name : '')}"></div>
+    <div class="field"><label for="anTreat">좋아하는 간식 이름</label><input id="anTreat" type="text" maxlength="14" placeholder="예: 당근" value="${esc(a ? a.treat : ANIMALS[k].treat)}"></div>
+    <button type="button" class="primary" onclick="saveAnimal()">${a ? '저장하기' : '추가하기'}</button>
+  </div>`;
+  bindModalBg();
+  const ti = document.getElementById('anTreat');
+  if(ti) ti.addEventListener('input', () => { editState.treatTouched = true; });
+}
+function pickKind(k){
+  if(!ANIMALS[k]) return;
+  editState.kind = k;
+  const pv = document.getElementById('editPreview');
+  const a = editState.idx >= 0 ? animals[editState.idx] : null;
+  if(pv){ pv.innerHTML = animalSvg(k, 'happy', 126, a ? a.accessory : 'none'); pv.classList.remove('bouncein'); void pv.offsetWidth; pv.classList.add('bouncein'); }
+  const kn = document.getElementById('editKindName'); if(kn) kn.textContent = `${ANIMALS[k].name} · ${ANIMALS[k].treat}`;
+  document.querySelectorAll('.kindtile').forEach(t => t.classList.toggle('sel', t.dataset.kind === k));
+  const ti = document.getElementById('anTreat');
+  const cur = (ti ? ti.value : '').trim();
+  const isDefault = KINDS.some(x => ANIMALS[x].treat === cur);
+  if(ti && (!editState.treatTouched || cur === '' || isDefault)){ ti.value = ANIMALS[k].treat; editState.treatTouched = false; }
+}
+function saveAnimal(){
+  const kind = editState.kind;
+  const nameEl = document.getElementById('anName');
+  const treatEl = document.getElementById('anTreat');
+  const name = (nameEl ? nameEl.value : '').trim().slice(0, 18);
+  let treat = (treatEl ? treatEl.value : '').trim().slice(0, 14);
+  if(!name){ toast('과목 이름을 적어주세요.', 'warn'); return; }
+  if(!treat) treat = ANIMALS[kind].treat;
+  if(editState.idx >= 0 && animals[editState.idx]){
+    const a = animals[editState.idx];
+    a.kind = kind; a.name = name; a.treat = treat;
+    saveAnimals();
+    showAnimalManager();
+    render();
+    toast('동물 친구를 저장했어요.');
+  } else {
+    const fromEmpty = state.addFromEmpty;
+    animals.push({ id:uid(), kind, name, treat, accessory:'none', createdAt:Date.now() });
+    saveAnimals();
+    if(fromEmpty){
+      /* 빈 화면에서 첫 동물을 추가하면 바로 홈(동물 카드)으로 보여 줘요 */
+      hideModal();
+      render();
+      try{ window.scrollTo(0, 0); }catch(e){}
+      toast('첫 동물 친구가 생겼어요!');
+    } else {
+      showAnimalManager();
+      render();
+      toast('새 동물 친구를 추가했어요!');
+    }
+  }
+}
+function askDeleteAnimal(i){
+  const a = animals[i];
+  if(!a) return;
+  askConfirm({
+    title: `‘${esc(a.name)}’ 친구를 지울까요?`,
+    msg: '지금까지 남긴 주간 기록은 그대로 남아요.',
+    ok: '지우기', danger: true,
+    onOk: () => {
+      animals.splice(i, 1);
+      saveAnimals();
+      if(animals.length === 0){
+        /* 마지막 동물까지 지우면 관리 창을 닫고 빈 화면으로 돌아가요 */
+        hideModal();
+        render();
+        try{ window.scrollTo(0, 0); }catch(e){}
+      } else {
+        showAnimalManager();
+        render();
+      }
+      toast('동물 친구를 지웠어요.');
+    }
+  });
+}
+
+/* ---------- 백업 / 복원 ---------- */
+function backup(){
+  const data = { app:'nyam-study-v2', version:2, exportedAt: kstDateStr(Date.now()), animals, logs, settings };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'nyam-study-backup-' + kstDateStr(Date.now()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  toast('백업 파일을 내려받았어요.');
+}
+function restore(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if(!d || !Array.isArray(d.animals) || !Array.isArray(d.logs)) throw new Error('bad');
+      askConfirm({
+        title: '이 백업으로 되돌릴까요?',
+        msg: `동물 친구 ${d.animals.length}마리 · 기록 ${d.logs.length}건\n지금 이 기기의 기록이 백업 내용으로 바뀌어요.`,
+        ok: '복원하기',
+        onOk: () => {
+          animals = sanitizeAnimals(d.animals);
+          logs = sanitizeLogs(d.logs);
+          settings = sanitizeSettings(d.settings || {});
+          saveAnimals(); saveLogs(); saveSettings();
+          applyTheme();
+          hideModal();
+          render();
+          toast('기록을 복원했어요.');
+        }
+      });
+    }catch(e){
+      toast('냠냠 공부친구 백업 파일이 아니에요.', 'warn');
+    }
+    try{ ev.target.value = ''; }catch(e){}
+  };
+  r.readAsText(f);
+}
+
+/* =========================================================
+   16) 앱 아이콘 SVG (512 · 불투명 배경 · 병아리 + 귀 경계 리본 토끼)
+   ========================================================= */
+function appIconSvg(){
+  const rab = rabbitInner('happy') + ribbonG(70, 44, 16, 1.0);
+  const chk = chickInner('happy');
+  const star4 = (x, y, r, fill) => `<path transform="translate(${x} ${y})" d="M0 ${-r} L${(r*0.26).toFixed(1)} ${(-r*0.26).toFixed(1)} L${r} 0 L${(r*0.26).toFixed(1)} ${(r*0.26).toFixed(1)} L0 ${r} L${(-r*0.26).toFixed(1)} ${(r*0.26).toFixed(1)} L${-r} 0 L${(-r*0.26).toFixed(1)} ${(-r*0.26).toFixed(1)} Z" fill="${fill}"/>`;
+  const star5 = (x, y, r, fill) => `<path transform="translate(${x} ${y})" d="M0 ${-r} L${(r*0.3).toFixed(1)} ${(-r*0.3).toFixed(1)} L${(r*0.98).toFixed(1)} ${(-r*0.24).toFixed(1)} L${(r*0.44).toFixed(1)} ${(r*0.26).toFixed(1)} L${(r*0.62).toFixed(1)} ${(r*0.95).toFixed(1)} L0 ${(r*0.55).toFixed(1)} L${(-r*0.62).toFixed(1)} ${(r*0.95).toFixed(1)} L${(-r*0.44).toFixed(1)} ${(r*0.26).toFixed(1)} L${(-r*0.98).toFixed(1)} ${(-r*0.24).toFixed(1)} L${(-r*0.3).toFixed(1)} ${(-r*0.3).toFixed(1)} Z" fill="${fill}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="냠냠 공부친구">
+  <rect width="512" height="512" fill="#fdf2e8"/>
+  <rect x="40" y="40" width="432" height="432" rx="106" fill="#fffbf6"/>
+  <rect x="40" y="40" width="432" height="432" rx="106" fill="none" stroke="#f5e6d8" stroke-width="2.5"/>
+  <circle cx="256" cy="252" r="170" fill="#fffdfa"/>
+  <circle cx="250" cy="276" r="136" fill="#fdeae4" opacity=".58"/>
+  <ellipse cx="256" cy="350" rx="152" ry="18" fill="#f6e6d8" opacity=".9"/>
+  <g transform="translate(174 244) scale(2.5) translate(-60 -68)">${chk}</g>
+  <g transform="translate(346 235) scale(2.55) translate(-60 -60)">${rab}</g>
+  <g transform="translate(212 82) scale(1.2)"><path d="M0 20 c-11 -9 -20 -14 -20 -24 a11 11 0 0 1 20 -6 a11 11 0 0 1 20 6 c0 10 -9 15 -20 24 Z" fill="#f7a8ba" stroke="#c97e90" stroke-width="2.4" stroke-linejoin="round"/><path d="M-11 -12 a5.5 5.5 0 0 1 6.5 -4" fill="none" stroke="#fde0e6" stroke-width="2.2" stroke-linecap="round"/></g>
+  ${star5(112, 120, 15, '#f7cf7c')}
+  ${star4(352, 76, 12, '#a9d8bf')}
+  ${star4(432, 206, 13, '#f7cf7c')}
+  ${star4(448, 268, 9, '#cdbbe8')}
+  ${star4(60, 214, 7, '#f8c2cd')}
+  <circle cx="136" cy="92" r="5" fill="#f8c2cd"/>
+  <circle cx="422" cy="316" r="4.5" fill="#f8c2cd"/>
+  <circle cx="96" cy="186" r="3.5" fill="#f7cf7c"/>
+</svg>`;
+}
+
+/* =========================================================
+   17) 시작
+   ========================================================= */
+function init(){
+  loadAll();
+  applyTheme();
+  state.weekSel = todayStr();
+  render();
+  if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  }
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
