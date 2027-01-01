@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="냠냠 공부친구">
-<link rel="manifest" href="manifest.webmanifest?v=2.2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.2">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.2">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2.2">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=2.2">
+<link rel="manifest" href="manifest.webmanifest?v=2.3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2.3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2.3">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2.3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <title>냠냠 공부친구</title>
 <style>
@@ -397,6 +397,23 @@ svg{display:block}
 .fsvg .fsp{}
 .fsvg.f-t1 .fbody{filter:drop-shadow(0 0 1.2px #f3c86a)}
 .fsvg.f-t2 .fbody{filter:drop-shadow(0 0 1.8px #f0bf4a) saturate(1.25) brightness(1.04)}
+
+/* v2.3: 동물이 11종으로 늘어나도 아이폰 8/SE 높이(667)에서 동물 친구 추가/수정 시트가
+   11종 그리드 + 과목·간식 입력칸 + 추가하기 버튼까지 한 화면에 쏙 들어오도록 짧은 화면에서만 살짝 조밀하게 */
+@media (max-height:720px){
+  .editsheet{padding-top:14px;padding-bottom:16px}
+  .editsheet .sheethead{margin-bottom:0}
+  .editsheet .editpreview{padding:0 0 2px}
+  .editsheet .editpreview .animal .asvg{width:96px;height:96px}
+  .editsheet .editname{font-size:11.5px}
+  .editsheet .kindgrid{gap:5px}
+  .editsheet .kindtile{gap:1px;padding:4px 2px 3px;font-size:10.5px;border-radius:14px}
+  .editsheet .kindtile .asvg{width:38px;height:38px}
+  .editsheet .field{margin:9px 0}
+  .editsheet .field label{margin-bottom:5px}
+  .editsheet .field input{min-height:42px;padding:10px 12px}
+  .editsheet .primary{padding:12px}
+}
 </style>
 </head>
 <body>
@@ -434,7 +451,11 @@ svg{display:block}
 
 <script>
 /* =========================================================
-   냠냠 공부친구 v2.2 (B안 3열 레이아웃 · 하루 1번 고정 · 상세 창 밥주기 제거)
+   냠냠 공부친구 v2.3 (동물 친구 3종 추가 · 총 11종)
+   - v2.3: 다람쥐(도토리) · 수달(조개) · 카피바라(통귤) 3종 추가 → 총 11종
+     · 카피바라: 머리 위 통귤이 기본 장식, 리본·미니 꽃화관·왕관을 쓰면 통귤은 자동 숨김 (A안)
+     · 새 간식 3종(도토리·조개·통귤)도 레벨업 반짝/황금·왕 업그레이드 자동 적용
+   - v2.3: 캐시 버스팅 ?v=2.3, 서비스워커 캐시 nyam-study-v2.3
    - v2.2: 슬림 상단 + 아기자기 3열 격자 (375×667 한 화면에 쏙)
    - v2.2: 동물마다 하루 1번만 밥을 줄 수 있어요 (준 동물은 '배불러요!' 잠금 버튼,
      KST 자정이 지나면 다시 열림. feedAnimal() 안에도 중복 방지 가드)
@@ -461,7 +482,7 @@ const storage = {
   }
 };
 
-/* ---------- 2) 동물 친구들 8종 ---------- */
+/* ---------- 2) 동물 친구들 11종 (v2.3: 다람쥐 · 수달 · 카피바라 추가) ---------- */
 const ANIMALS = {
   rabbit:  { name:'토끼',   treat:'당근',        food:'carrot',   gold:'황금', ey:66,   gap:13,   ribbon:[70,44,16],  crown:48, flower:[60,48,25] },
   sheep:   { name:'양',     treat:'클로버',      food:'clover',   gold:'황금', ey:66,   gap:10.5, ribbon:[84,42,-17], crown:38, flower:[60,45,27] },
@@ -470,7 +491,11 @@ const ANIMALS = {
   cat:     { name:'고양이', treat:'생선',        food:'fish',     gold:'황금', ey:65,   gap:13,   ribbon:[74,42,16],  crown:31, flower:[60,37,24] },
   chick:   { name:'병아리', treat:'옥수수',      food:'corn',     gold:'왕',   ey:66,   gap:13,   ribbon:[75,29,16],  crown:25, flower:[60,38,24] },
   penguin: { name:'펭귄',   treat:'얼음물고기',  food:'icefish',  gold:'황금', ey:60,   gap:13,   ribbon:[77,26,16],  crown:22, flower:[60,33,24] },
-  panda:   { name:'판다',   treat:'대나무',      food:'bamboo',   gold:'황금', ey:64.5, gap:12.5, ribbon:[78,36,16],  crown:26, flower:[60,34,26] }
+  panda:   { name:'판다',   treat:'대나무',      food:'bamboo',   gold:'황금', ey:64.5, gap:12.5, ribbon:[78,36,16],  crown:26, flower:[60,34,26] },
+  /* ---- v2.3 새로 온 친구 3종 ---- */
+  squirrel: { name:'다람쥐',  treat:'도토리', food:'acorn',     gold:'황금', ey:65,   gap:13, ribbon:[80,38,16],    crown:29,   flower:[60,32,24] },
+  otter:    { name:'수달',    treat:'조개',   food:'shell',     gold:'황금', ey:63.5, gap:13, ribbon:[80,36,16],    crown:33,   flower:[60,36,25] },
+  capybara: { name:'카피바라', treat:'통귤',   food:'tangerine', gold:'황금', ey:60.5, gap:13, ribbon:[80.5,34,14],  crown:30.5, flower:[60,28.5,21.5] }
 };
 const KINDS = Object.keys(ANIMALS);
 
@@ -906,8 +931,175 @@ function pandaInner(mood){
   return s;
 }
 
+/* =========================================================
+   v2.3 새로 온 친구 3종 — 다람쥐 · 수달 · 카피바라(v2)
+   기존 8종과 같은 좌표계(viewBox 0 0 120 120) · 같은 헬퍼(eyesStd/starvingEyes/blushPair…)
+   ========================================================= */
+
+/* ---------- 1) 다람쥐 (squirrel) · 간식 도토리 ---------- */
+const SQ = { F:'#f4c896', SH:'#fbe2c2', ST:'#c98d5f', MZ:'#fdeedd', IN:'#f6c9bf', TAIL_L:'#fbe4c6' };
+function squirrelInner(mood){
+  const { F, SH, ST, MZ, IN, TAIL_L } = SQ;
+  const ey = 65, lx = 47, rx = 73;
+  const bl = mood === 'hungry' ? 0.35 : 0.85;
+  let s = '';
+  /* 복슬꼬리: 몸 뒤 오른쪽에서 살짝 솟아 보이는 큰 다람쥐 꼬리 */
+  s += `<g class="sq-tail">`
+    + `<path d="M80 102 C 98 106 115 96 116 76 C 117 60 110 44 99 38 C 91 34 84 40 88 47 C 92 54 98 58 99 68 C 100 80 94 92 80 102 Z" fill="${F}" stroke="${OUT}" stroke-width="3.1" stroke-linejoin="round"/>`
+    + `<path d="M99.4 38.6 C 109 43 116 56 116.4 70.4 C 112 59 104 50 94.4 46.2 C 91 43.6 94.6 37.8 99.4 38.6 Z" fill="${TAIL_L}"/>`
+    + `<path d="M106 90 C 110 82 110 72 106 62" fill="none" stroke="${TAIL_L}" stroke-width="2.5" stroke-linecap="round" opacity=".95"/>`
+    + `<path d="M110.6 84.4 C 108 84.8 105.6 83.4 104 81" fill="none" stroke="${ST}" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>`
+    + `</g>`;
+  /* 귀: 동그랗게 선 다람쥐 귀 + 삐죽 귀털 */
+  s += `<path d="M36 54 C 30 46 28 32 34 22.6 C 38 20.4 46 22.6 52 30 C 56 35.6 58 41 59 45.6 Z" fill="${F}" stroke="${OUT}" stroke-width="3.1" stroke-linejoin="round"/>`;
+  s += `<path d="M84 54 C 90 46 92 32 86 22.6 C 82 20.4 74 22.6 68 30 C 64 35.6 62 41 61 45.6 Z" fill="${F}" stroke="${OUT}" stroke-width="3.1" stroke-linejoin="round"/>`;
+  s += `<path d="M40.6 46.4 C 36.6 40 36.4 32.4 39.4 27.4 C 44 29.6 48.6 35 52 42 Z" fill="${IN}"/>`;
+  s += `<path d="M79.4 46.4 C 83.4 40 83.6 32.4 80.6 27.4 C 76 29.6 71.4 35 68 42 Z" fill="${IN}"/>`;
+  s += `<path d="M34.4 22.6 C 32.6 19.2 33.2 15.8 35.8 13.8 M85.6 22.6 C 87.4 19.2 86.8 15.8 84.2 13.8" fill="none" stroke="${OUT}" stroke-width="2.4" stroke-linecap="round"/>`;
+  /* 몸통 (기존 8종과 같은 WIDE_BODY) */
+  s += `<path d="${WIDE_BODY}" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  /* 크림빛 배/주둥이 */
+  s += `<ellipse cx="60" cy="84.5" rx="19" ry="13.5" fill="${MZ}"/>`;
+  /* 이마 갈색 줄무늬 3줄 */
+  s += `<path d="M55.4 30.6 v6.2 M60 28.6 v7.8 M64.6 30.6 v6.2" fill="none" stroke="${ST}" stroke-width="2.6" stroke-linecap="round"/>`;
+  /* 볼주머니 통통 하이라이트 */
+  s += `<path d="M28.6 78.6 C 28.4 85 32.6 89.6 38.6 91" fill="none" stroke="${SH}" stroke-width="2.4" stroke-linecap="round" opacity=".95"/>`;
+  s += `<path d="M91.4 78.6 C 91.6 85 87.4 89.6 81.4 91" fill="none" stroke="${SH}" stroke-width="2.4" stroke-linecap="round" opacity=".95"/>`;
+  s += blushPair(60, 79, 23.5, mood === 'starving' ? 0.16 : bl);
+  if(mood === 'starving'){
+    s += starvingEyes(lx, rx, ey);
+    s += `<ellipse cx="60" cy="75.4" rx="3.3" ry="2.4" fill="${MOUTH}"/>`;
+    s += mouthWavy(60, 82, 4.2);
+    return s;
+  }
+  s += eyesStd(mood, lx, rx, ey);
+  s += `<ellipse cx="60" cy="75.4" rx="3.3" ry="2.4" fill="${MOUTH}"/>`;
+  if(mood === 'hungry') s += `<ellipse cx="60" cy="81.8" rx="1.9" ry="2.3" fill="${MOUTH}"/>`;
+  else if(mood === 'eat') s += mouthOpen(60, 79.8, 4.2);
+  else s += `<path d="M60 78 v1.4 M60 79.4 q-3.6 3.2 -5.4 .5 M60 79.4 q3.6 3.2 5.4 .5" fill="none" stroke="${MOUTH}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return s;
+}
+
+/* ---------- 2) 수달 (otter) · 간식 조개 ---------- */
+const OT = { F:'#d3c4b7', E:'#c5b4a5', IN:'#f3d6cb', MZ:'#fbf3e6', NK:'#6b5548', WS:'#b9a390' };
+const OTTER_BODY = 'M60 32 C 76 32 90 36 95 48 C 99 58 101 74 98 86 C 94 98 80 105 60 105 C 40 105 26 98 22 86 C 19 74 21 58 25 48 C 30 36 44 32 60 32 Z';
+function otterInner(mood){
+  const { F, E, IN, MZ, NK, WS } = OT;
+  const ey = 63.5, lx = 46, rx = 74;
+  const bl = mood === 'hungry' ? 0.35 : 0.85;
+  let s = '';
+  /* 동그란 귀 (옆머리 낮게) */
+  s += `<circle cx="24.8" cy="45.6" r="9.4" fill="${E}" stroke="${OUT}" stroke-width="3"/>`;
+  s += `<circle cx="95.2" cy="45.6" r="9.4" fill="${E}" stroke="${OUT}" stroke-width="3"/>`;
+  s += `<circle cx="24.8" cy="45.6" r="4.1" fill="${IN}"/><circle cx="95.2" cy="45.6" r="4.1" fill="${IN}"/>`;
+  /* 동글 넙적 머리 */
+  s += `<path d="${OTTER_BODY}" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  /* 크림 파스텔 얼굴·배 투톤 */
+  s += `<ellipse cx="60" cy="79" rx="31" ry="22.6" fill="${MZ}"/>`;
+  /* 수염 점 + 잔수염 */
+  s += `<g fill="${WS}"><circle cx="36.4" cy="78.4" r="1"/><circle cx="33.8" cy="82.4" r="1"/><circle cx="38.4" cy="85" r="1"/><circle cx="83.6" cy="78.4" r="1"/><circle cx="86.2" cy="82.4" r="1"/><circle cx="81.6" cy="85" r="1"/></g>`;
+  s += `<path d="M22 77.6 C 19 76.8 16.8 76.6 14.4 77 M21.4 81.6 C 18.4 81.6 16 82.2 13.8 83 M22.6 85.4 C 20 86 17.8 86.8 15.6 88 M98 77.6 C 101 76.8 103.2 76.6 105.6 77 M98.6 81.6 C 101.6 81.6 104 82.2 106.2 83 M97.4 85.4 C 100 86 102.2 86.8 104.4 88" fill="none" stroke="${OUT}" stroke-width="1.9" stroke-linecap="round" opacity=".85"/>`;
+  s += blushPair(60, 76.5, 24, mood === 'starving' ? 0.16 : bl);
+  /* 하트 코 */
+  const nose = `<path d="M60 70.6 C 58.6 68.4 54.6 68.6 54.2 72.2 C 53.8 75.6 57.2 78.2 60 80.6 C 62.8 78.2 66.2 75.6 65.8 72.2 C 65.4 68.6 61.4 68.4 60 70.6 Z" fill="${NK}" stroke="#5a463b" stroke-width="1.4" stroke-linejoin="round"/>`
+    + `<path d="M56.6 71.8 q1.5 -1.3 3.2 -0.9" fill="none" stroke="#a58b78" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>`;
+  if(mood === 'starving'){
+    s += starvingEyes(lx, rx, ey);
+    s += nose;
+    s += mouthWavy(60, 84.2, 4.2);
+    return s;
+  }
+  s += eyesStd(mood, lx, rx, ey);
+  s += nose;
+  if(mood === 'hungry') s += `<ellipse cx="60" cy="84" rx="1.9" ry="2.3" fill="${MOUTH}"/>`;
+  else if(mood === 'eat') s += mouthOpen(60, 82.4, 4.2);
+  else s += `<path d="M60 80.4 v1.2 M60 81.6 q-3.8 3.4 -5.8 .6 M60 81.6 q3.8 3.4 5.8 .6" fill="none" stroke="${MOUTH}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return s;
+}
+
+/* ---------- 3) 카피바라 (capybara) · 간식 통귤 (v2) ----------
+   · 통통 물방울(배) 모찌 실루엣 + 작고 둥근 갈색 귀
+   · 짙은 토스트 브라운 주둥이 패치 + Y(人) 코·입 라인 + 앙증맞은 빗금 볼터치
+   · happy/none 기본: 머리 위 통귤 → 소품(리본·미니 꽃화관·왕관) 착용 시 자동 숨김 (A안) */
+const CP2 = {
+  F:'#ebba82', SH:'#f9ddb6', E:'#c8976a', IN:'#a37656',
+  MZ:'#bb8d6b', NK:'#634534',
+  TG:'#f8ab55', TGH:'#ffd9a4', TGD:'#dd8a3c', LF:'#8fae6e', ST:'#8a6a4c', HB:'#e08a7a'
+};
+const CAPY2_BODY = 'M60 27.5 C 70 27.5 78.5 30 84 35.6 C 88.5 40.1 90.6 46 92.6 53 C 97 63 100.6 74 99 84 C 97.2 96.5 84 105 60 105 C 36 105 22.8 96.5 21 84 C 19.4 74 23 63 27.4 53 C 29.4 46 31.5 40.1 36 35.6 C 41.5 30 50 27.5 60 27.5 Z';
+/* 볼터치 앙증맞은 빗금 3줄 */
+function capybaraBlushHatch(cx, cy, gap){
+  const one = (x) => {
+    let h = '';
+    for(const dx of [-2.7, 0, 2.7]){
+      h += `<path d="M${(x+dx-0.9).toFixed(1)} ${cy+2} L${(x+dx+0.9).toFixed(1)} ${cy-2}" fill="none" stroke="${CP2.HB}" stroke-width="1.5" stroke-linecap="round" opacity=".62"/>`;
+    }
+    return h;
+  };
+  return one(cx - gap) + one(cx + gap);
+}
+/* Y(人) 모양 코·입 라인 + 표정별 입 */
+function capybaraMouth(mood){
+  const NK = CP2.NK, sw = 2.4;
+  const top = `<path d="M53.8 62.9 Q57.1 66 60 69.1 Q62.9 66 66.2 62.9" fill="none" stroke="${NK}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const stem = (y1, y2) => `<path d="M60 ${y1} V ${y2}" fill="none" stroke="${NK}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  if(mood === 'starving'){
+    return top + stem(69.1, 73.2) + mouthWavy(60, 77.0, 3.8);
+  }
+  if(mood === 'hungry'){
+    return top + stem(69.1, 75.0) + `<ellipse cx="60" cy="78.0" rx="1.9" ry="2.3" fill="${MOUTH}"/>`;
+  }
+  if(mood === 'eat'){
+    return top + stem(69.1, 72.3) + mouthOpen(60, 74.3, 4.2);
+  }
+  /* happy */
+  return top + stem(69.1, 78.2) + `<path d="M56.4 76.7 Q60 80.9 63.6 76.7" fill="none" stroke="${NK}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function capybaraInner(mood){
+  const { F, E, IN, MZ } = CP2;
+  const ey = 60.5, lx = 39, rx = 81;
+  const bl = mood === 'hungry' ? 0.35 : 0.85;
+  let s = '';
+  /* 1) 작고 둥근 갈색 귀 (뒤쪽) */
+  s += `<circle cx="34.8" cy="32.4" r="7.3" fill="${E}" stroke="${OUT}" stroke-width="3.1"/>`;
+  s += `<circle cx="85.2" cy="32.4" r="7.3" fill="${E}" stroke="${OUT}" stroke-width="3.1"/>`;
+  s += `<circle cx="35.6" cy="33.4" r="3.5" fill="${IN}"/><circle cx="84.4" cy="33.4" r="3.5" fill="${IN}"/>`;
+  /* 2) 통통 물방울 모찌 몸통 */
+  s += `<path d="${CAPY2_BODY}" fill="${F}" stroke="${OUT}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  /* 3) 짙은 토스트 브라운 주둥이 패치 */
+  s += `<ellipse cx="60" cy="70.5" rx="15.6" ry="14.8" fill="${MZ}"/>`;
+  /* 4) 양볼 핑크 볼터치 + 빗금 3줄 */
+  s += blushPair(60, 71.5, 28.5, mood === 'starving' ? 0.16 : bl);
+  if(mood !== 'starving' && mood !== 'hungry') s += capybaraBlushHatch(60, 71.5, 28.5);
+  /* 5) 눈 + Y 코·입 */
+  if(mood === 'starving'){
+    s += starvingEyes(lx, rx, ey);
+    s += capybaraMouth(mood);
+    return s;
+  }
+  s += eyesStd(mood, lx, rx, ey);
+  s += capybaraMouth(mood);
+  return s;
+}
+/* 머리 위 통귤 (기본 장식 · 소품을 쓰면 쏙 숨김) */
+function capybaraTangerineTop(){
+  const { TG, TGH, TGD, LF, ST } = CP2;
+  return `<g class="tg-top">`
+    + `<ellipse cx="60" cy="29.4" rx="6.8" ry="1.6" fill="#d69f6c" opacity=".55"/>`
+    + `<circle cx="60" cy="20.2" r="9.7" fill="${TG}" stroke="${OUT}" stroke-width="2.6"/>`
+    + `<ellipse cx="56.1" cy="16.6" rx="2.9" ry="1.8" fill="${TGH}" opacity=".95" transform="rotate(-32 56.1 16.6)"/>`
+    + `<circle cx="63.9" cy="15.4" r=".65" fill="${TGD}"/><circle cx="66.8" cy="18.4" r=".65" fill="${TGD}"/><circle cx="65.8" cy="22.6" r=".65" fill="${TGD}"/><circle cx="61.9" cy="25.8" r=".65" fill="${TGD}"/><circle cx="57.3" cy="25.4" r=".65" fill="${TGD}"/>`
+    + `<path d="M60.2 11.4 C 60.2 9 61 7.6 62.4 7.1" fill="none" stroke="${ST}" stroke-width="2.2" stroke-linecap="round"/>`
+    + `<path d="M62 9.4 C 64.8 5.5 70.6 4.9 74.4 6.5 C 71.6 10.5 66.6 12.1 62.8 10.7 Z" fill="${LF}" stroke="${OUT}" stroke-width="1.9" stroke-linejoin="round"/>`
+    + `<path d="M64.6 9.3 C 67.2 7.7 69.8 7 72.2 6.8" fill="none" stroke="#c9ddb8" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>`
+    + `</g>`;
+}
+
 function animalInner(kind, mood){
   switch(kind){
+    case 'squirrel': return squirrelInner(mood);
+    case 'otter': return otterInner(mood);
+    case 'capybara': return capybaraInner(mood);
     case 'sheep': return sheepInner(mood);
     case 'bear': return bearInner(mood);
     case 'dog': return dogInner(mood);
@@ -989,13 +1181,16 @@ function animalSvg(kind, mood, size, accessory){
   const acc = accessory && accessory !== 'none' ? (accInfo(accessory).id) : '';
   let inner = animalInner(kind, mood);
   let accHtml = acc ? accessoryInner(kind, acc) : '';
+  /* v2.3: 카피바라는 소품이 없을 때만 머리 위 통귤이 기본 장식 (소품을 쓰면 자동 숨김 A안) */
+  if(kind === 'capybara' && !acc) accHtml = capybaraTangerineTop();
   if(mood === 'starving'){
     /* 24시간 넘게 굶은 모습: 홀쭉 + 홀쩍한 볼 + 다크서클 + 꼬르륵 */
     const tr = '<g transform="translate(60 104) scale(.86 1.04) translate(-60 -104)">';
     inner = tr + inner + '</g>' + starveFx();
     if(accHtml) accHtml = tr + accHtml + '</g>';
   }
-  return `<svg class="asvg asvg-${kind} m-${mood}${acc ? ' acc-' + acc : ''}" viewBox="0 0 120 120" width="${s}" height="${s}" role="img" aria-label="${ANIMALS[kind].name}">${inner}${accHtml}</svg>`;
+  const tangCls = (kind === 'capybara' && !acc) ? ' tang-on' : '';
+  return `<svg class="asvg asvg-${kind} m-${mood}${acc ? ' acc-' + acc : ''}${tangCls}" viewBox="0 0 120 120" width="${s}" height="${s}" role="img" aria-label="${ANIMALS[kind].name}">${inner}${accHtml}</svg>`;
 }
 
 /* ---------- 작은 아이콘들 ---------- */
@@ -1032,6 +1227,35 @@ function foodSvg(kind, size, lv){
 }
 function foodInner(f){
   const O = '#94745c';
+  /* ---- v2.3 새 간식 3종: 도토리 · 조개 · 통귤 (기존 foodSvg의 반짝/황금 장식이 그대로 적용돼요) ---- */
+  if(f === 'acorn'){
+    return `<g transform="translate(24 25)">`
+      + `<path d="M0.4 -16.6 C 0.8 -19.8 2.4 -21.8 5 -22.6" fill="none" stroke="#8a6a4c" stroke-width="2.6" stroke-linecap="round"/>`
+      + `<path d="M0 -8 C 9.6 -8 12.6 -1.4 10.6 6.2 C 8.6 13.6 3 18.6 0 20 C -3 18.6 -8.6 13.6 -10.6 6.2 C -12.6 -1.4 -9.6 -8 0 -8 Z" fill="#f0bd7c" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`
+      + `<path d="M-6.4 2.6 C -7.8 6.8 -6.8 11.2 -4.4 14" fill="none" stroke="#fbe2bb" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>`
+      + `<path d="M-13.4 -4.6 C -13.4 -9 0 -18.4 0 -18.4 C 0 -18.4 13.4 -9 13.4 -4.6 C 13.4 -0.2 6.4 1.8 0 1.8 C -6.4 1.8 -13.4 -0.2 -13.4 -4.6 Z" fill="#b9825a" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>`
+      + `<path d="M-8.6 -6.6 l3 2.8 M-1.2 -15 v5.4 M5.4 -12.2 l2.4 2.4 M-8.2 -2.2 l4 1.8 M8.2 -2.2 l-4 1.8 M-0.8 -8.2 v3" fill="none" stroke="#8f5f3e" stroke-width="1.7" stroke-linecap="round"/>`
+      + `</g>`;
+  }
+  if(f === 'shell'){
+    return `<g transform="translate(24 24)">`
+      + `<path d="M0 14 C -11.6 14 -19.4 6 -19.4 -3.6 C -19.4 -11.4 -11 -17.4 0 -17.4 C 11 -17.4 19.4 -11.4 19.4 -3.6 C 19.4 6 11.6 14 0 14 Z" fill="#f8d7cb" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`
+      + `<path d="M0 13 C -3.4 5 -6.6 -3.4 -4.6 -15.2 M0 13 C 0 4 0 -6 0 -17.2 M0 13 C 3.4 5 6.6 -3.4 4.6 -15.2 M0 13 C -8 7 -13.4 1.4 -14.6 -8.4 M0 13 C 8 7 13.4 1.4 14.6 -8.4" fill="none" stroke="#dcaa9c" stroke-width="1.9" stroke-linecap="round"/>`
+      + `<path d="M-12.4 -7.2 C -11 -11.4 -7.4 -13.6 -3.4 -14.2" fill="none" stroke="#fff6f2" stroke-width="2.1" stroke-linecap="round" opacity=".95"/>`
+      + `<path d="M-8.4 13.2 h16.8 a3.2 3.2 0 0 1 -3.2 4.2 h-10.4 a3.2 3.2 0 0 1 -3.2 -4.2 Z" fill="#f1c3b2" stroke="${O}" stroke-width="2.3" stroke-linejoin="round"/>`
+      + `<circle cx="0" cy="15.2" r="1.5" fill="#fff3ec" stroke="${O}" stroke-width="1.1"/>`
+      + `</g>`;
+  }
+  if(f === 'tangerine'){
+    return `<g transform="translate(24 26)">`
+      + `<circle cx="0" cy="0.6" r="16" fill="#f8a95c" stroke="${O}" stroke-width="2.5"/>`
+      + `<ellipse cx="-6.4" cy="-5.6" rx="4.2" ry="2.7" fill="#ffd9a4" opacity=".92" transform="rotate(-32 -6.4 -5.6)"/>`
+      + `<circle cx="5.6" cy="-8.4" r="0.9" fill="#e08f43"/><circle cx="8.2" cy="-2.4" r="0.9" fill="#e08f43"/><circle cx="7.2" cy="4.4" r="0.9" fill="#e08f43"/><circle cx="1.6" cy="9.6" r="0.9" fill="#e08f43"/><circle cx="-8.6" cy="4.6" r="0.9" fill="#e08f43"/>`
+      + `<path d="M0 -15.4 C -0.4 -18.4 0.6 -20 2.4 -20.6" fill="none" stroke="#8a6a4c" stroke-width="2.4" stroke-linecap="round"/>`
+      + `<path d="M2 -17.4 C 5.6 -22.4 12.4 -22.8 16.4 -20.6 C 13.4 -15.8 7.6 -13.8 2.8 -15.6 Z" fill="#9dbb8a" stroke="${O}" stroke-width="2.1" stroke-linejoin="round"/>`
+      + `<path d="M5.2 -17.6 C 8.4 -18.8 11.4 -19.4 13.8 -19.4" fill="none" stroke="#c9dcb8" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>`
+      + `</g>`;
+  }
   if(f === 'clover'){
     const leaf = 'M0 0 C -2.4 -2.4 -9.2 -3 -9.2 -8.2 C -9.2 -12.2 -4.2 -13.4 -1.6 -10.8 C -0.8 -10 0 -9 0 -8 C 0 -9 0.8 -10 1.6 -10.8 C 4.2 -13.4 9.2 -12.2 9.2 -8.2 C 9.2 -3 2.4 -2.4 0 0 Z';
     let s = `<path d="M25 23 q-1.4 11 3 20" fill="none" stroke="#7fa575" stroke-width="2.8" stroke-linecap="round"/>`;
@@ -1861,7 +2085,7 @@ function renderProfile(){
       ${hasPhoto ? `<button type="button" class="secondary photoreset" onclick="clearAvatarPhoto()">사진 지우기</button>` : ''}
     </div>
     <p class="note center" style="margin:8px 0 10px">사진을 넣으면 사진이 보이고, 최애 동물을 고르면 동물 친구가 맨 위 동그라미에 보여요.${hasPhoto ? ' 지금은 사진이 보여요.' : ''}</p>
-    <div class="field" style="margin-top:4px"><label>최애 동물 선택 (8종)</label>
+    <div class="field" style="margin-top:4px"><label>최애 동물 선택 (11종)</label>
       <div class="kindgrid">${tiles}</div>
     </div>
   </div>`;
@@ -1984,7 +2208,7 @@ function showAnimalEdit(idx){
   openModal();
   const k = editState.kind;
   const backFn = (state.addFromEmpty && idx < 0) ? 'backFromAdd()' : 'showAnimalManager()';
-  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="동물 친구 편집">
+  document.getElementById('modal').innerHTML = `<div class="sheet editsheet" role="dialog" aria-modal="true" aria-label="동물 친구 편집">
     <div class="sheethead">${a ? '동물 친구 수정' : '동물 친구 추가'}<button type="button" class="close" onclick="${backFn}" aria-label="뒤로">×</button></div>
     <div class="editpreview">
       <div class="animal" id="editPreview">${animalSvg(k, 'happy', 126, a ? a.accessory : 'none')}</div>
